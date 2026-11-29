@@ -11,9 +11,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8ba67409fdc142a4685b9ff52973efc7, type: 3}
   m_Name: ChariotEffect
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   _kind: 2
   _strengthPerLevel: 0.25
   _duration: 2
-  _bonusPrefix: ""
-  _bonusSuffix: attack speed
+  _bonusPrefix: 
+  _bonusSuffix: <color=#E8B83B>attack speed</color>

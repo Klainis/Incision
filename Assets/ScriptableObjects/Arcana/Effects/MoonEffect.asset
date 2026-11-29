@@ -11,9 +11,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8ba67409fdc142a4685b9ff52973efc7, type: 3}
   m_Name: MoonEffect
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   _kind: 1
   _strengthPerLevel: 0.5
   _duration: 0
-  _bonusPrefix: ""
-  _bonusSuffix: last-charge damage
+  _bonusPrefix: 
+  _bonusSuffix: <color=#DF0000>last-charge damage</color>
