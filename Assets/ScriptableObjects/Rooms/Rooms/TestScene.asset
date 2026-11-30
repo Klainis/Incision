@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: TestScene
   m_EditorClassIdentifier: 
   _sceneName: TestScene
-  _type: 0
+  _type: 5
   _weight: 1
   _portalIcon: {fileID: 0}
   _maxPortals: 4
-  _possibleTreasures: []
+  _possibleTreasures:
+  - {fileID: 11400000, guid: 3c185c745b51f944fae950b9067b0778, type: 2}
+  - {fileID: 11400000, guid: 4b8e236fe681c15409bcffb37ccafa79, type: 2}
