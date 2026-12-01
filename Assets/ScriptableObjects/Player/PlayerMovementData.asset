@@ -15,11 +15,11 @@ MonoBehaviour:
   cameraSensitivity: 0.2
   cameraMoveOffsetSmooth: 0.06
   groundMovementSpeed: 20
-  airMovementSpeed: 18
-  groundMovementSmooth: 0.35
+  airMovementSpeed: 17
+  groundMovementSmooth: 0.32
   airMovementSmooth: 0.07
-  jumpSpeed: 35
-  doubleJumpSpeed: 30
+  jumpSpeed: 45
+  doubleJumpSpeed: 35
   smallJumpSpeed: 35
   jumpBufferTime: 0.15
   _jumpSmoothStopper: 0.3
@@ -29,7 +29,7 @@ MonoBehaviour:
   dashCoolDown: 1
   dashMaxCharges: 3
   gravityInDash: 0
-  slamSpeed: 120
-  slamMinHeight: 3
+  slamSpeed: 130
+  slamMinHeight: 7
   gravity: -80
   gravityInJumpUp: 0.8
