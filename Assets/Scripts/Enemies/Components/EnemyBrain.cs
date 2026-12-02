@@ -6,6 +6,7 @@ using Incision.Enemies.Runtime.States;
 using Incision.Enemies.Structs.Events;
 using Incision.Enemies.Templates;
 using Incision.Interfaces;
+using Incision.Enums;
 using UnityEngine;
 using VContainer;
 
@@ -17,6 +18,7 @@ namespace Incision.Enemies.Components
         private EnemyHealth _health;
         private EnemyAITemplate _profile;
         private EnemyStateBase _current;
+        private StatusEffectController _statusEffectController;
         private readonly Dictionary<Type, EnemyStateBase> _states = new();
 
         public EnemyAITemplate Profile => _profile;
@@ -40,7 +42,18 @@ namespace Incision.Enemies.Components
             {
                 _states[typeof(EnemyStrafeState)] = new EnemyStrafeState(this, enemy, flyingProfile);
             }
-            
+
+            //Status States
+            _states[typeof(EnemyStunState)] = new EnemyStunState(this, enemy);
+            _statusEffectController = enemy.StatusEffectController;
+            _statusEffectController.Initialize(enemy.Template.Immunities);
+            _statusEffectController.FlagsChanged += flags =>
+            {
+                if (_current is EnemyDeadState) return;
+                if ((flags & StatusFlags.Stunned) != 0) ChangeState<EnemyStunState>();
+                else if (_current is EnemyStunState) ChangeState<EnemyChaseState>();
+            };
+
             ChangeState<EnemyIdleState>();
         }
 
@@ -48,6 +61,7 @@ namespace Incision.Enemies.Components
 
         public void ChangeState<T>() where T : EnemyStateBase
         {
+            if (_current is EnemyDeadState) return;
             if (!_states.TryGetValue(typeof(T), out var next)) return;
             _current?.Dispose();
             _eventBus.Publish(new OnEnemyStateChanged(_enemy,_current, next));

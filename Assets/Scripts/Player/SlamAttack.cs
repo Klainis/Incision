@@ -10,9 +10,7 @@ public class SlamAttack : MonoBehaviour
     private PlayerStats _playerStatsData;
     private List<StatusEffectTemplate> _statusEffects;
 
-    public float hitHeight = 6;
-    public float heightSpeed = 1;
-    public float slamDamage = 10;
+    private float _slamDamage;
 
     private float _slamRadius;
 
@@ -20,8 +18,9 @@ public class SlamAttack : MonoBehaviour
     {
         _playerCharacter = character;
         _playerStatsData = stats;
-        _statusEffects = stats?.StatusEffects;
+        _statusEffects = stats?.SlamStatusEffects;
 
+        _slamDamage = stats.SlamDamage;
         _slamRadius = _playerStatsData.SlamOverlapRadius;
 
         _playerCharacter.SlamLamded += DoSlamAttack;
@@ -38,7 +37,7 @@ public class SlamAttack : MonoBehaviour
 
         foreach (var hit in _hits)
         {
-            //TakeDamage(hit.gameObject);
+            TakeDamage(hit.gameObject);
             ApplyStun(hit.gameObject);
         }
     }
@@ -48,7 +47,7 @@ public class SlamAttack : MonoBehaviour
         if (hit.gameObject.TryGetComponent(out IDamageable damageable) &&
                 hit.gameObject.layer != LayerMask.NameToLayer("Player"))
         {
-            damageable.TakeDamage(new(slamDamage, gameObject, hit.gameObject));
+            damageable.TakeDamage(new(_slamDamage, gameObject, hit.gameObject));
         }
     }
 

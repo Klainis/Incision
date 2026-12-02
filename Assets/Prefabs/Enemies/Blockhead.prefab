@@ -358,6 +358,7 @@ MonoBehaviour:
   _animEvents: {fileID: 268026863280735180}
   _effector: {fileID: 7826030874927524179}
   _rigidbody: {fileID: 669264173755606509}
+  _statusEffectController: {fileID: 4730784518873759258}
 --- !u!114 &6329988965933231909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -455,7 +456,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a3e0b01bddfbcb4e9cc033375e98b21, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _immunities: 0
 --- !u!1001 &1958464365484584776
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -594,6 +594,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _camera: {fileID: 0}
+  _ignoreY: 0
+  _ignoreX: 0
 --- !u!1001 &2879748201042012161
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,6 +1,7 @@
 using Incision.Extensions;
 using Incision.Interfaces;
 using Incision.Structs.Events;
+using Incision.Enums;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -13,13 +14,18 @@ public class StatusEffectController : MonoBehaviour, IStatusReceiver
 {
     public string LOG_TAG { get; } = "[StatusEffectController]".AsTag(Color.white);
 
-    [SerializeField] private StatusFlags _immunities;
+    private StatusFlags _immunities;
 
     private readonly List<StatusEffect> _effects = new();
     public StatusFlags Flags { get; private set; }
     public event Action<StatusFlags> FlagsChanged;
 
     [Inject] IEventBus _eventBus;
+
+    public void Initialize(StatusFlags immunities)
+    {
+        _immunities = immunities;
+    }
 
     public bool Has(StatusFlags f) => (Flags & f) != 0;
 
@@ -52,7 +58,7 @@ public class StatusEffectController : MonoBehaviour, IStatusReceiver
             _eventBus.Publish(
                 new Log(
                     LOG_TAG,
-                    $"Failed to apply status {tpl.Id.AsTag(Color.magenta)} from {source.name.AsTag(Color.cyan)} because enemy has {"immunity".AsTag(Color.red)}"
+                    $"Cannot apply status {tpl.Id.AsTag(Color.magenta)} from {source.name.AsTag(Color.cyan)} because enemy has {"immunity".AsTag(Color.red)}"
                     )
             );
             return false;

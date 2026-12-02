@@ -1,21 +1,7 @@
 using System;
 using Incision;
+using Incision.Enums;
 using UnityEngine;
-
-[Flags]
-public enum StatusFlags 
-{
-    None = 0,
-    Stunned = 1 << 0,
-    Barrier = 1 << 1 
-}
-
-public enum StackMode
-{
-    Refresh,
-    Stack,
-    Ignore
-}
 
 public abstract class StatusEffectTemplate : ScriptableObject
 {

@@ -1,10 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
+using Incision.Enums;
 using UnityEngine;
 
 namespace Incision
 {
-    [CreateAssetMenu(fileName = "StunEffectTemplate", menuName = "Scriptable Objects/Status/Stun")]
+    [CreateAssetMenu(fileName = "StunTemplate", menuName = "Scriptable Objects/Status/StunTemplate")]
     public class StunTemplate : StatusEffectTemplate
     {
         public override StatusEffect CreateRuntime(GameObject source) => new StunEffect(this, source);

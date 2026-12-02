@@ -23,6 +23,7 @@ MonoBehaviour:
   _detectionRadius: 12
   _loseDetectionRadiusDelta: 3
   _loseTargetRadius: 15
+  _slamDamage: 1
   _slamOverlapRadius: 4
-  _statusEffects:
-  - {fileID: 11400000, guid: e59f0d39ecfafe149a6630352e95d408, type: 2}
+  _slamStatusEffects:
+  - {fileID: 11400000, guid: bde50b4a4b8bfa64c85f408f7e94415f, type: 2}

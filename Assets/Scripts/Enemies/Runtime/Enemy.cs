@@ -24,6 +24,7 @@ namespace Incision.Enemies.Components
         [SerializeField] private EnemyAnimEvents _animEvents;
         [SerializeField] private EnemyEffector _effector;
         [SerializeField] private Rigidbody _rigidbody;
+        [SerializeField] private StatusEffectController _statusEffectController;
         
         [Inject] private ITargetProvider _targetProvider;
         [Inject] private INavMeshService _navMesh;
@@ -40,6 +41,7 @@ namespace Incision.Enemies.Components
         public NavMeshAgent Agent => _navMeshAgent;
         public EnemyAnimEvents AnimationEvents => _animEvents;
         public Stats Stats => stats;
+        public StatusEffectController StatusEffectController => _statusEffectController;
 
         public void Initialize(EnemyTemplate tpl)
         {

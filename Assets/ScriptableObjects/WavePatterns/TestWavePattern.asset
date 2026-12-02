@@ -15,6 +15,6 @@ MonoBehaviour:
   _waves:
   - StartDelay: 150
     Entries:
-    - Enemy: {fileID: 11400000, guid: 3b3fecc4162ffe24e92120d9bb2053f3, type: 2}
-      Count: 5
+    - Enemy: {fileID: 11400000, guid: de688baca3b076445b1bc4031bb4b62b, type: 2}
+      Count: 1
       Interval: 50

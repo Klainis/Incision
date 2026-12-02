@@ -71,6 +71,11 @@ namespace Incision.Enemies.Components
             IsAttacking = false;
         }
 
+        public void CancelAttack()
+        {
+
+        }
+
         private void OnDrawGizmosSelected()
         {
             if (_attacks == null || _attacks.Count == 0) return;
