@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Incision.Enemies.Interfaces;
 using Incision.Enemies.Templates;
@@ -19,6 +20,8 @@ namespace Incision.Enemies.Components
         private float _minAttackRange = 9999999f;
 
         public bool IsAttacking { get; private set; }
+
+        private CancellationTokenSource _cts;
 
         [Inject] private IObjectResolver _resolver;
 
@@ -60,20 +63,32 @@ namespace Incision.Enemies.Components
             if (_cooldownTimer > 0f || !target) return;
 
             IsAttacking = true;
+            _cts?.Dispose();
+            _cts = new CancellationTokenSource();
+            var ct = _cts.Token;
 
-            foreach (var attack in _attacks.Where(attack => attack.CanAttack(attackPoint, target)))
+            try
             {
-                await attack.Execute(_enemy, attackPoint, target);
-                IsAttacking = false;
-                _cooldownTimer = attack.Cooldown;
-                return;
+                foreach (var attack in _attacks.Where(a => a.CanAttack(attackPoint, target)))
+                {
+                    await attack.Execute(_enemy, attackPoint, target, ct);
+                    if (!ct.IsCancellationRequested)
+                        _cooldownTimer = attack.Cooldown;
+                    return;
+                }
             }
-            IsAttacking = false;
+            finally
+            {
+                IsAttacking = false;
+            }
         }
 
-        public void CancelAttack()
-        {
+        public void CancelAttack() => _cts?.Cancel();
 
+        private void OnDestroy()
+        {
+            _cts?.Cancel();
+            _cts?.Dispose();
         }
 
         private void OnDrawGizmosSelected()

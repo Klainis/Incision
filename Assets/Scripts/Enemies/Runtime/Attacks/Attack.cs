@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using Incision.Enemies.Components;
 using Incision.Enemies.Interfaces;
@@ -37,38 +38,54 @@ namespace Incision.Enemies.Runtime.Attacks
             return Vector3.Distance(attackPoint.position, target.position) <= range;
         }
 
-        public async Task Execute(Enemy enemy, Transform attackPoint, Transform target)
+        public async Task Execute(Enemy enemy, Transform attackPoint, Transform target, CancellationToken ct)
         {
             if (!AreConditionsMet(enemy, attackPoint, target))
                 return;
-            
-            if (StartDelay > 0)
-                await Task.Delay(StartDelay.AsMilliseconds());
-            
-            await PrepareAttack(enemy, attackPoint, target);
-            
+
+            var prepared = false;
             try
             {
-                await ExecuteAttack(enemy);
+                if (StartDelay > 0)
+                    await Task.Delay(StartDelay.AsMilliseconds(), ct);
+
+                prepared = true;
+                await PrepareAttack(enemy, attackPoint, target, ct);
+                ct.ThrowIfCancellationRequested();
+
+                await ExecuteAttack(enemy, ct);
+            }
+            catch (OperationCanceledException)
+            {
+                OnCancelled();
+                return;
             }
             catch (Exception e)
             {
                 Debug.LogException(e);
             }
-            
-            await EndAttack();
-            
-            if (EndDelay > 0)
-                await Task.Delay(EndDelay.AsMilliseconds());
+            finally
+            {
+                if (prepared)
+                    await EndAttack();
+            }
+
+            try
+            {
+                if (EndDelay > 0)
+                    await Task.Delay(EndDelay.AsMilliseconds(), ct);
+            }
+            catch (OperationCanceledException) { OnCancelled(); }
         }
 
         protected virtual bool AreConditionsMet(Enemy enemy, Transform attackPoint, Transform target)
         {
             return enemy && attackPoint && target;
         }
-        
-        protected virtual async Task PrepareAttack(Enemy enemy, Transform attackPoint, Transform target) => await Task.Yield();
-        protected virtual async Task ExecuteAttack(Enemy enemy) => await Task.Yield();
+
+        protected virtual void OnCancelled() { }
+        protected virtual async Task PrepareAttack(Enemy enemy, Transform attackPoint, Transform target, CancellationToken ct) => await Task.Yield();
+        protected virtual async Task ExecuteAttack(Enemy enemy, CancellationToken ct) => await Task.Yield();
         protected virtual async Task EndAttack() => await Task.Yield();
     }
 }

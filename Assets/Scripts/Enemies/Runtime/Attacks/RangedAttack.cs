@@ -1,3 +1,4 @@
+using System.Threading;
 using System.Threading.Tasks;
 using Incision.Enemies.Components;
 using Incision.Enemies.Templates;
@@ -39,7 +40,7 @@ namespace Incision.Enemies.Runtime.Attacks
             return base.CanAttack(attackPoint, target);
         }
 
-        protected override Task PrepareAttack(Enemy enemy, Transform attackPoint, Transform target)
+        protected override Task PrepareAttack(Enemy enemy, Transform attackPoint, Transform target, CancellationToken ct)
         {
             enemy.View?.TriggerAttack(_animationTrigger);
             
@@ -49,7 +50,7 @@ namespace Incision.Enemies.Runtime.Attacks
             return Task.CompletedTask;
         }
 
-        protected override async Task ExecuteAttack(Enemy enemy)
+        protected override async Task ExecuteAttack(Enemy enemy, CancellationToken ct)
         {
             var projectile = _projectileFactory.CreateEnemyProjectile(_rangedAttackTemplate, Damage, origin, rotation, enemy.gameObject);
 

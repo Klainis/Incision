@@ -9,13 +9,13 @@ public abstract class StatusEffectTemplate : ScriptableObject
     [SerializeField] private float _duration = 3f;
     [SerializeField] private StackMode _stackMode = StackMode.Refresh;
     [SerializeField] private int _maxStacks = 1;
-    [SerializeField] private ParticleSystem _vfx;
+    [SerializeField] private GameObject _vfx;
 
     public string Id => _id;
     public float Duration => _duration;
     public StackMode StackMode => _stackMode;
     public int MaxStacks => _maxStacks;
-    public ParticleSystem Vfx => _vfx;
+    public GameObject Vfx => _vfx;
 
     public abstract StatusEffect CreateRuntime(GameObject source);
 }

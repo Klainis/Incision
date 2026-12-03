@@ -1,3 +1,4 @@
+using System.Threading;
 using System.Threading.Tasks;
 using Incision.Enemies.Components;
 using Incision.Enemies.Structs;
@@ -58,13 +59,14 @@ namespace Incision.Enemies.Runtime.Attacks
                 enemy.Rigidbody;
         }
 
-        protected override async Task ExecuteAttack(Enemy enemy)
+        protected override async Task ExecuteAttack(Enemy enemy, CancellationToken ct)
         {
             var linearSpeed = Distance / Duration * Speed;
             var elapsed = 0f;
 
             while (elapsed < Duration)
             {
+                ct.ThrowIfCancellationRequested();   
                 if (_currentVersion != _pendingVersion || !enemy) return;
                 if (Time.timeScale <= 0f) { await Task.Yield(); continue; }
 
@@ -82,7 +84,7 @@ namespace Incision.Enemies.Runtime.Attacks
             _rb.velocity = Vector3.zero;
         }
 
-        protected override async Task PrepareAttack(Enemy enemy, Transform attackPoint, Transform target)
+        protected override async Task PrepareAttack(Enemy enemy, Transform attackPoint, Transform target, CancellationToken ct)
         {
             _agent = enemy.Agent;
             _rb = enemy.Rigidbody;

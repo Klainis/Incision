@@ -1,3 +1,4 @@
+using System.Threading;
 using System.Threading.Tasks;
 using Incision.Enemies.Components;
 using Incision.Enemies.Structs;
@@ -16,7 +17,8 @@ namespace Incision.Enemies.Runtime.Attacks
             _animationTrigger = template.AnimationTrigger;
         }
 
-        protected override Task PrepareAttack(Enemy enemy, Transform attackPoint, Transform target)
+        //TODO: Cancel attack when Malee enemy will be done
+        protected override Task PrepareAttack(Enemy enemy, Transform attackPoint, Transform target, CancellationToken ct)
         {
             if (!target) return Task.CompletedTask;
 

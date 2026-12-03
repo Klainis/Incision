@@ -35,5 +35,16 @@ namespace Incision.Enemies.Components
         public void TriggerAttack(string trigger) => TriggerEvent(trigger);
 
         public void TriggerDeath() => TriggerEvent(_deathTrigger);
+
+        public void ResetTriggers()
+        {
+            if (_animator == null) return;
+
+            foreach (var p in _animator.parameters)
+            {
+                if (p.type == AnimatorControllerParameterType.Trigger)
+                    _animator.ResetTrigger(p.nameHash);
+            }
+        }
     }
 }

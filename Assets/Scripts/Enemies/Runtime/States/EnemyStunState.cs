@@ -10,15 +10,24 @@ namespace Incision.Enemies.Runtime.States
         private readonly EnemyAttacker _attacker;
         private readonly EnemyView _view;
 
-        public EnemyStunState(EnemyBrain b, Enemy e) : base(b, e)
-        { _motor = e.Motor; _attacker = e.Attacker; _view = e.View; }
+        public EnemyStunState(EnemyBrain brain, Enemy enemy) : base(brain, enemy)
+        { 
+            _motor = enemy.Motor;
+            _attacker = enemy.Attacker;
+            _view = enemy.View;
+        }
 
         public override void Start()
         {
             _attacker.CancelAttack();
-            _motor.Stop();
+            _motor.SetLocked(true);
+            _view.ResetTriggers();
             _view.SetSwitch("IsStunned", true);
         }
-        public override void Dispose() => _view.SetSwitch("IsStunned", false);
+        public override void Dispose()
+        {
+            _motor.SetLocked(false);
+            _view.SetSwitch("IsStunned", false);
+        }
     }
 }

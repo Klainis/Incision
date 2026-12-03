@@ -20,6 +20,7 @@ public class StatusEffectController : MonoBehaviour, IStatusReceiver
     public StatusFlags Flags { get; private set; }
     public event Action<StatusFlags> FlagsChanged;
 
+    [Inject] private IObjectResolver _resolver;
     [Inject] IEventBus _eventBus;
 
     public void Initialize(StatusFlags immunities)
@@ -88,6 +89,7 @@ public class StatusEffectController : MonoBehaviour, IStatusReceiver
         if (duration.HasValue) fresh.Remaining = duration.Value;
         _effects.Add(fresh);
         fresh.OnApply(this);
+        Instantiate(fresh.Template.Vfx, transform.localPosition + Vector3.up*1.5f, Quaternion.identity, transform);
         RecalculateFlags();
 
         _eventBus.Publish(

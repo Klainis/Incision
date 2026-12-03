@@ -31,7 +31,12 @@ namespace Incision.Enemies.Components
         }
 
         public override bool MoveTo(Vector3 position)
-            => _navMesh.MoveTo(_agent, position);
+        {
+            if (IsMovementLocked) 
+                return false;
+
+            return _navMesh.MoveTo(_agent, position);
+        }
 
         public override void Stop()
             => _navMesh.Stop(_agent);

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StunTemplate
   m_EditorClassIdentifier: 
   _id: slam_stun_status
-  _duration: 1.5
+  _duration: 10
   _stackMode: 1
   _maxStacks: 5
-  _vfx: {fileID: 0}
+  _vfx: {fileID: 3553234455693166163, guid: 631635ac071f7b540ab2eb5477ad6c60, type: 3}
