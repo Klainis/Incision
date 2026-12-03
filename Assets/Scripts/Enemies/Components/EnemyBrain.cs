@@ -51,7 +51,7 @@ namespace Incision.Enemies.Components
             {
                 if (_current is EnemyDeadState) return;
                 if ((flags & StatusFlags.Stunned) != 0) ChangeState<EnemyStunState>();
-                else if (_current is EnemyStunState) ChangeState<EnemyChaseState>();
+                else if (_current is EnemyStunState) ChangeState<EnemyIdleState>();
             };
 
             ChangeState<EnemyIdleState>();

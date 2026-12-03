@@ -146,7 +146,7 @@ public class StatusEffectController : MonoBehaviour, IStatusReceiver
         var prefab = effect.Template.Vfx;
         if (prefab == null) return;
 
-        var effectObj = _effectFactory.CreateVfx(prefab, transform.position + effect.Template.VfxOffset, Quaternion.identity, transform);
+        var effectObj = _effectFactory.CreateVfx(prefab, transform.localPosition + effect.Template.VfxOffset, Quaternion.identity, transform);
         effect.VfxInstance = effectObj;
 
         if (effectObj.TryGetComponent(out IStatusVfx vfx))
