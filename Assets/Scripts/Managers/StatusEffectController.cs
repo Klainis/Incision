@@ -9,6 +9,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using VContainer;
 using VContainer.Unity;
+using Incision;
 
 public class StatusEffectController : MonoBehaviour, IStatusReceiver
 {
@@ -22,6 +23,7 @@ public class StatusEffectController : MonoBehaviour, IStatusReceiver
 
     [Inject] private IObjectResolver _resolver;
     [Inject] IEventBus _eventBus;
+    [Inject] private EffectFactory _effectFactory;
 
     public void Initialize(StatusFlags immunities)
     {
@@ -53,8 +55,8 @@ public class StatusEffectController : MonoBehaviour, IStatusReceiver
             return false;
         }
 
-        var fresh = tpl.CreateRuntime(source);
-        if ((fresh.Flags & _immunities) != 0)
+        var runtimeEffect = tpl.CreateRuntime(source);
+        if ((runtimeEffect.Flags & _immunities) != 0)
         {
             _eventBus.Publish(
                 new Log(
@@ -86,10 +88,10 @@ public class StatusEffectController : MonoBehaviour, IStatusReceiver
             return true;
         }
 
-        if (duration.HasValue) fresh.Remaining = duration.Value;
-        _effects.Add(fresh);
-        fresh.OnApply(this);
-        Instantiate(fresh.Template.Vfx, transform.localPosition + Vector3.up*1.5f, Quaternion.identity, transform);
+        if (duration.HasValue) runtimeEffect.Remaining = duration.Value;
+        _effects.Add(runtimeEffect);
+        runtimeEffect.OnApply(this);
+        SpawnVfx(runtimeEffect);
         RecalculateFlags();
 
         _eventBus.Publish(
@@ -112,6 +114,7 @@ public class StatusEffectController : MonoBehaviour, IStatusReceiver
             if (e.Remaining <= 0f)
             {
                 e.OnRemove(this);
+                DespawnVfx(e);
                 _effects.RemoveAt(i);
                 RecalculateFlags();
             }
@@ -120,7 +123,11 @@ public class StatusEffectController : MonoBehaviour, IStatusReceiver
 
     public void ClearAll()
     {
-        foreach (var e in _effects) e.OnRemove(this);
+        foreach (var e in _effects)
+        {
+            e.OnRemove(this);
+            DespawnVfx(e);
+        }
         _effects.Clear();
         RecalculateFlags();
     }
@@ -132,5 +139,29 @@ public class StatusEffectController : MonoBehaviour, IStatusReceiver
         if (f == Flags) return;
         Flags = f;
         FlagsChanged?.Invoke(Flags);
+    }
+
+    private void SpawnVfx(StatusEffect effect)
+    {
+        var prefab = effect.Template.Vfx;
+        if (prefab == null) return;
+
+        var effectObj = _effectFactory.CreateVfx(prefab, transform.position + effect.Template.VfxOffset, Quaternion.identity, transform);
+        effect.VfxInstance = effectObj;
+
+        if (effectObj.TryGetComponent(out IStatusVfx vfx))
+            vfx.Play(effect);
+    }
+
+    private void DespawnVfx(StatusEffect effect)
+    {
+        var go = effect.VfxInstance;
+        if (go == null) return;
+        effect.VfxInstance = null;
+
+        if (go.TryGetComponent(out IStatusVfx vfx))
+            vfx.Stop();
+        else
+            Destroy(go);
     }
 }

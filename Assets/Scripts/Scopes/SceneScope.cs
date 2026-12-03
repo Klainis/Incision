@@ -47,6 +47,7 @@ namespace Incision.Scopes
             builder.Register<ProjectileFactory>(Lifetime.Singleton);
             builder.Register<ObjectFactory>(Lifetime.Singleton);
             builder.Register<PortalFactory>(Lifetime.Singleton);
+            builder.Register<EffectFactory>(Lifetime.Singleton);
 
             if (_view is not null)
                 builder.RegisterComponent(_view);

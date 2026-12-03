@@ -27042,15 +27042,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1615308741961369024, guid: 631635ac071f7b540ab2eb5477ad6c60, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 60.314392
+      value: -0.36
       objectReference: {fileID: 0}
     - target: {fileID: 1615308741961369024, guid: 631635ac071f7b540ab2eb5477ad6c60, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -24.74131
+      value: 3.9
       objectReference: {fileID: 0}
     - target: {fileID: 1615308741961369024, guid: 631635ac071f7b540ab2eb5477ad6c60, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 34.831554
+      value: -7.14
       objectReference: {fileID: 0}
     - target: {fileID: 1615308741961369024, guid: 631635ac071f7b540ab2eb5477ad6c60, type: 3}
       propertyPath: m_LocalRotation.w
@@ -27083,10 +27083,6 @@ PrefabInstance:
     - target: {fileID: 3553234455693166163, guid: 631635ac071f7b540ab2eb5477ad6c60, type: 3}
       propertyPath: m_Name
       value: StunSparkle
-      objectReference: {fileID: 0}
-    - target: {fileID: 3553234455693166163, guid: 631635ac071f7b540ab2eb5477ad6c60, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
