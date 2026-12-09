@@ -26,7 +26,7 @@ namespace Incision
 
         private void FixedUpdate()
         {
-            _lastVelocity = Rigidbody.velocity;
+            _lastVelocity = Rigidbody.linearVelocity;
         }
 
         protected override void OnTargetCollision(Collision collision, IDamageable damageable)
@@ -57,7 +57,7 @@ namespace Incision
                 }
             }
 
-            Rigidbody.velocity = _lastVelocity.sqrMagnitude > 0.01f
+            Rigidbody.linearVelocity = _lastVelocity.sqrMagnitude > 0.01f
                 ? _lastVelocity
                 : _launchDirection * collision.relativeVelocity.magnitude;
         }

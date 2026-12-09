@@ -75,13 +75,13 @@ namespace Incision.Enemies.Runtime.Attacks
                     ? JumpHeight * Mathf.PI / Duration * Mathf.Cos(t * Mathf.PI)
                     : 0f;
 
-                _rb.velocity = _direction * linearSpeed + Vector3.up * vy;
+                _rb.linearVelocity = _direction * linearSpeed + Vector3.up * vy;
 
                 await Task.Yield();
                 elapsed += Time.deltaTime;
             }
 
-            _rb.velocity = Vector3.zero;
+            _rb.linearVelocity = Vector3.zero;
         }
 
         protected override async Task PrepareAttack(Enemy enemy, Transform attackPoint, Transform target, CancellationToken ct)
@@ -115,7 +115,7 @@ namespace Incision.Enemies.Runtime.Attacks
         {
             if (_rb)
             {
-                _rb.velocity = Vector3.zero;
+                _rb.linearVelocity = Vector3.zero;
                 _rb.isKinematic = _rbWasKinematic;
                 _rb.useGravity = _rbHadGravity;
                 _rb.interpolation = _rbInterpolation;

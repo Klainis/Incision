@@ -17,3 +17,6 @@ MonoBehaviour:
   _description: A combat card deals more damage on its last charge.
   _rarity: 0
   _effect: {fileID: 11400000, guid: 860371616817dd64aa045b6de5c78823, type: 2}
+  _icon: {fileID: 21300000, guid: ca9d19aa4fa4e6d418c1fa26b6ab6828, type: 3}
+  _rarityFront: {fileID: 21300000, guid: c652a53389f7a21479bed736e35518d1, type: 3}
+  _deckRarityFront: {fileID: 21300000, guid: 898a90649df569a468f2e83e80c79300, type: 3}

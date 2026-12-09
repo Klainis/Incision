@@ -6131,6 +6131,10 @@ MonoBehaviour:
   _healthUI: {fileID: 7748254236690338928}
   _standingBarsUI: {fileID: 1272175409829382089}
   _handHUD: {fileID: 3553563362498220479}
+  _arcanaSlotsRoot: {fileID: 5150142004749665121}
+  _arcanaSlotPrefab: {fileID: 5651320493124118827, guid: 9f962470f55dbb0438291ad0168ba683, type: 3}
+  _arcanaAbilitiesRoot: {fileID: 4689946594243167352}
+  _arcanaAbilityPrefab: {fileID: 3677614178521378190, guid: 41cee2ce441818b448ce35e1fc12c21f, type: 3}
   _effector: {fileID: 3252590677362873563}
   _motor: {fileID: 5418925006972515532}
 --- !u!114 &3657837160234566478

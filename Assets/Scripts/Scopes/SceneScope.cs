@@ -39,9 +39,7 @@ namespace Incision.Scopes
                 .AsImplementedInterfaces();
             builder.Register<NavMeshService>(Lifetime.Scoped).AsImplementedInterfaces();
             builder.Register<ArcanaCombatModifiers>(Lifetime.Scoped);
-            builder.RegisterComponentOnNewGameObject<ArcanaRewardView>(Lifetime.Scoped, "Arcana Reward View")
-                .UnderTransform(transform);
-            builder.RegisterBuildCallback(resolver => resolver.Resolve<ArcanaRewardView>());
+            builder.RegisterEntryPoint<ArcanaHudPresenter>(Lifetime.Scoped).WithParameter(_player);
             
             builder.Register<EnemyFactory>(Lifetime.Singleton); 
             builder.Register<ProjectileFactory>(Lifetime.Singleton);

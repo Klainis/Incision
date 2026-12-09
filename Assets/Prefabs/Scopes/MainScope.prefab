@@ -56,3 +56,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d78bbc558bcf30a469a82b261a3a5f74, type: 2}
   - {fileID: 11400000, guid: bc6e1dc66cb8b1c42b77e19f686c0f62, type: 2}
   - {fileID: 11400000, guid: 7d42b5c407788a749b12738359022dcd, type: 2}
+  _arcanaRewardView: {fileID: 5146977229135416034, guid: 80d192aa762bcf646b7eade1169aa411, type: 3}

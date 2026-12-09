@@ -17,3 +17,6 @@ MonoBehaviour:
   _description: Deal more damage as fewer cards remain in the deck.
   _rarity: 0
   _effect: {fileID: 11400000, guid: a6412f906b89a234a912fce270e2fd39, type: 2}
+  _icon: {fileID: 21300000, guid: ca9d19aa4fa4e6d418c1fa26b6ab6828, type: 3}
+  _rarityFront: {fileID: 21300000, guid: c652a53389f7a21479bed736e35518d1, type: 3}
+  _deckRarityFront: {fileID: 21300000, guid: 898a90649df569a468f2e83e80c79300, type: 3}

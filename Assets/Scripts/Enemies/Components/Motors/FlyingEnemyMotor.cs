@@ -20,8 +20,8 @@ namespace Incision.Enemies.Components
     
         private Vector3 _collisionAvoidance;
 
-        public override float CurrentSpeed => _rb != null ? _rb.velocity.magnitude : 0f;
-        public override Vector3 Velocity => _rb != null ? _rb.velocity : Vector3.zero;
+        public override float CurrentSpeed => _rb != null ? _rb.linearVelocity.magnitude : 0f;
+        public override Vector3 Velocity => _rb != null ? _rb.linearVelocity : Vector3.zero;
 
         public override bool ReachedDestination
         {
@@ -56,12 +56,12 @@ namespace Incision.Enemies.Components
             _hasDestination = false;
             _desiredDirection = Vector3.zero;
             _desiredVelocity = Vector3.zero;
-            _rb.velocity = Vector3.zero;
+            _rb.linearVelocity = Vector3.zero;
         }
 
         public override bool Warp(Vector3 position)
         {
-            _rb.velocity = Vector3.zero;
+            _rb.linearVelocity = Vector3.zero;
             transform.position = ClampAltitude(position);
             return true;
         }
@@ -144,7 +144,7 @@ namespace Incision.Enemies.Components
 
             finalVelocity.y = Mathf.Clamp(finalVelocity.y, -20f, 20f);
 
-            _rb.velocity = finalVelocity;
+            _rb.linearVelocity = finalVelocity;
 
             var flatVel = finalVelocity; flatVel.y = 0f;
             float desiredYaw = flatVel.sqrMagnitude > 0.05f

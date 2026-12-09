@@ -47,7 +47,7 @@ namespace Incision
             _isStopped = true;
             _lingerTimer = _lingerTime;
 
-            _rb.velocity = Vector3.zero;
+            _rb.linearVelocity = Vector3.zero;
             _rb.constraints = RigidbodyConstraints.FreezeAll;
         }
     }

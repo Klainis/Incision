@@ -1,8 +1,5 @@
 using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.Threading;
-using System.Threading.Tasks;
 using Incision.Enemies.Components;
 using Incision.Extensions;
 using Incision.Interfaces;
@@ -11,9 +8,8 @@ using Incision.Room.Components;
 using Incision.Room.Runtime;
 using Incision.Structs.Events;
 using Incision.Treasures.Events;
-using VContainer;
+using UnityEngine;
 using VContainer.Unity;
-using static UnityEngine.EventSystems.EventTrigger;
 using Color = System.Drawing.Color;
 
 namespace Incision.Room.Services
@@ -50,7 +46,7 @@ namespace Incision.Room.Services
             _eventBus.Subscribe<OnEnemyCountChanged>(OnEnemyCountChanged);
         }
 
-        public async Task StartAsync(CancellationToken cancellation = new CancellationToken())
+        public async Awaitable StartAsync(CancellationToken cancellation = new CancellationToken())
         {
             AssignPortals();
 

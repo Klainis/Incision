@@ -19,6 +19,7 @@ namespace Incision.Scopes
         [SerializeField] private RoomGraphTemplate roomGraphTemplate;
         [SerializeField] private GameControllerSettings gameControllerSettings;
         [SerializeField] private ArcanaDefinition[] _arcanaDefinitions;
+        [SerializeField] private ArcanaRewardView _arcanaRewardView;
         protected override void Configure(IContainerBuilder builder)
         {
             Debug.unityLogger.logEnabled = LoggingEnabled;
@@ -37,7 +38,8 @@ namespace Incision.Scopes
             builder.Register<ArcanaCatalog>(Lifetime.Singleton).WithParameter(_arcanaDefinitions);
             builder.Register<ArcanaLoadout>(Lifetime.Singleton);
             builder.Register<ArcanaRewardController>(Lifetime.Singleton);
-            builder.RegisterBuildCallback(resolver => resolver.Resolve<ArcanaRewardController>());
+            builder.RegisterComponentInNewPrefab(_arcanaRewardView, Lifetime.Singleton).UnderTransform(transform);
+            builder.RegisterBuildCallback(resolver => resolver.Resolve<ArcanaRewardView>());
             
             builder.RegisterInstance(new LocationConfig { CellSize = 60f });
             builder.RegisterInstance(roomGraphTemplate);
