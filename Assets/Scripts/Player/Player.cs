@@ -52,7 +52,8 @@ namespace Incision
         [SerializeField] private Transform _arcanaAbilitiesRoot;
         [SerializeField] private GameObject _arcanaAbilityPrefab;
 
-        [SerializeField] private PlayerEffector _effector;
+        [Header("Efeects")]
+        [SerializeField] private PlayerEffector _playerEffector;
 
         [Space(5)]
         [SerializeField] private KinematicCharacterMotor _motor;
@@ -64,7 +65,7 @@ namespace Incision
         public PlayerCamera PlayerCamera => _playerCamera;
         public PlayerAnimation Animation => _animation;
         public PlayerHealth PlayerHealth => _playerHealth;
-        public PlayerEffector Effector => _effector;
+        public PlayerEffector Effector => _playerEffector;
         public PlayerAttack PlayerAttack => _attack;
         public CardHand Hand => _hand;
         public CardInHandVisual InHandVisual => _inHandVisual;
@@ -85,9 +86,9 @@ namespace Incision
             Cursor.lockState = CursorLockMode.Locked;
 
             _playerInput.Intialize(_character, _playerCamera, _hand, _playerMovementData, _playerStatsData);
-            _character.Initialize(_playerMovementData, _playerInput, _motor, _dashStamina, _effector, _animation);
+            _character.Initialize(_playerMovementData, _playerInput, _motor, _dashStamina, _playerEffector, _animation);
             
-            _slamAttack.Initialize(_character, _playerStatsData);
+            _slamAttack.Initialize(_character, _playerStatsData, _playerEffector);
             _dashStamina.Initialize(_playerMovementData);
 
             _playerCamera.Initialize(_character.GetCameraTarget(), _playerMovementData, _cameraMain, _character);

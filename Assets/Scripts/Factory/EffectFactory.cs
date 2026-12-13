@@ -16,7 +16,7 @@ namespace Incision
         [Inject] private IObjectResolver _resolver;
         [Inject] private IEventBus _eventBus;
 
-        public GameObject CreateVfx(GameObject prefab, Vector3 position, Quaternion rotation, Transform parent)
+        public GameObject CreateVfx(GameObject prefab, Vector3 position, Quaternion rotation, Transform parent = null)
         {
             var stunStar = Create(
                 prefab,
@@ -30,7 +30,7 @@ namespace Incision
             return stunStar;
         }
 
-        private GameObject Create(GameObject prefab, string id, Vector3 position, Quaternion rotation, Transform parent)
+        private GameObject Create(GameObject prefab, string id, Vector3 position, Quaternion rotation, Transform parent = null)
         {
             GameObject obj = _resolver.Instantiate(prefab, position, rotation, parent);
             //obj.name = $"{id}_{index}";
