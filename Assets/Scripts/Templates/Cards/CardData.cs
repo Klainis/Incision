@@ -1,6 +1,5 @@
 using Incision;
-using System.Collections;
-using System.Collections.Generic;
+using Incision.Enums;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "CardData", menuName = "Scriptable Objects/CardData")]
@@ -9,8 +8,10 @@ public class CardData : ScriptableObject
     [Header("Object ID")]
     [SerializeField] private string _id;
 
-    [Header("Visual")]
+    [Header("General")]
+    [SerializeField] private CardRarity _rarity;
     [SerializeField] private string _cardName;
+    [SerializeField] private string _description;
     [SerializeField] private Sprite _cardIcon;
     [SerializeField] private Material _cardHandMaterial;
 
@@ -33,7 +34,9 @@ public class CardData : ScriptableObject
 
     public string ID => _id;
 
+    public CardRarity Rarity => _rarity;
     public string CardName => _cardName;
+    public string Description => _description;
     public Sprite CardIcon => _cardIcon;
     public Material CardHandMaterial => _cardHandMaterial;
     public CardProjectile CardPrefab => _projectilePrefab;

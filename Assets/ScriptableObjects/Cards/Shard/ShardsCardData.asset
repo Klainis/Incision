@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: ShardsCardData
   m_EditorClassIdentifier: 
   _id: shard_card_projectile
+  _rarity: 1
   _cardName: "\u041E\u0441\u043A\u043E\u043B\u043E\u043A"
+  _description: 
   _cardIcon: {fileID: 21300000, guid: d93d31f641153f441b4421562c5e0602, type: 3}
   _cardHandMaterial: {fileID: 2100000, guid: 7bcceb772bdc9824ab2d95decbbaeec1, type: 2}
   _projectilePrefab: {fileID: 4931546748106921726, guid: 10bf86ba11150a444ab2c23b051a6299, type: 3}
