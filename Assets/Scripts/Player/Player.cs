@@ -106,6 +106,8 @@ namespace Incision
             _animationsMethods.Initialize(_attack);
             _steppedAnimations.Initialize();
             _attackAnimationSpeed.Initialize(_hand);
+
+            _playerEffector.Initialize(_cameraMain);
         }
 
         private void OnDisable()

@@ -6,6 +6,7 @@ using VContainer;
 public class PlayerAttack : MonoBehaviour
 {
     [SerializeField] private CardHand _hand;
+    [SerializeField] private PlayerEffector _effector;
 
     [Header("Camera")]
     [SerializeField] private Camera _mainCamera;
@@ -38,6 +39,8 @@ public class PlayerAttack : MonoBehaviour
 
         var projectile = SpawnProjectile(cardData, damage, isCrit, direction);
 
+        _effector.AttackShakeCamera();
+
         if (card != null && card.AbilityRuntime != null)
         {
             AbilityContext ctx = new AbilityContext(_hand, this, card);
@@ -49,12 +52,6 @@ public class PlayerAttack : MonoBehaviour
 
         projectile.Rigidbody.AddForce(direction * cardData.ProjectileSpeed, _forceMode);
     }
-
-    //public void AbilityAttack()
-    //{
-    //    if (!_hand.TryConsumeShot(out CardData cardData, out float damage, out bool isCrit))
-    //        return;
-    //}
 
     public Projectile SpawnProjectile(CardData cardData, float damage, bool isCrit, Vector3 direction)
     {

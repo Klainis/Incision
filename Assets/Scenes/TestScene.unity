@@ -127,14 +127,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1380414019899762454, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
+      propertyPath: _vibrato
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1380414019899762454, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
+      propertyPath: _strength
+      value: 0.6
+      objectReference: {fileID: 0}
     - target: {fileID: 2909298530171555054, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 3252590677362873563, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
-      propertyPath: _slamShockwave
-      value: 
-      objectReference: {fileID: 2053515960152021124, guid: 2ac01ad60cd862f4795a271218bbb6e2, type: 3}
     - target: {fileID: 4213239218304004259, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -320,8 +324,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 8460755715274771071, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
@@ -17653,7 +17656,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6707794506076013673, guid: e9f832f30fce2764b87aaf229f7ec1c2, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7181894506282629813, guid: e9f832f30fce2764b87aaf229f7ec1c2, type: 3}
       propertyPath: m_LocalPosition.x
