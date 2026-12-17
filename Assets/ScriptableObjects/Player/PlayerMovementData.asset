@@ -14,22 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cameraSensitivity: 0.2
   cameraMoveOffsetSmooth: 0.06
-  groundMovementSpeed: 20
-  airMovementSpeed: 17
-  groundMovementSmooth: 0.32
-  airMovementSmooth: 0.07
-  jumpSpeed: 45
+  groundMovementSpeed: 22
+  airMovementSpeed: 22
+  jumpSpeed: 40
   doubleJumpSpeed: 35
-  smallJumpSpeed: 35
   jumpBufferTime: 0.15
-  _jumpSmoothStopper: 0.3
-  dashSpeed: 40
-  dashTime: 0.2
-  dashDelay: 0.1
-  dashCoolDown: 1
+  _coyoteTime: 0.15
+  dashSpeed: 30
+  dashTime: 0.15
+  dashDelay: 0.12
+  dashCoolDown: 1.5
   dashMaxCharges: 3
   gravityInDash: 0
   slamSpeed: 130
   slamMinHeight: 7
-  gravity: -80
+  airAcceleration: 3
+  airDrag: 0.5
+  groundResponse: 40
+  groundOverspeedResponse: 8
+  gravity: -70
   gravityInJumpUp: 0.8

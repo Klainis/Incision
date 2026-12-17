@@ -64,6 +64,13 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     private float _slamMinHeight;
     private float _slamStartY = 0;
 
+    private float _airAcceleration;
+    private float _airDrag;
+    private float _coyoteTime, _coyoteTimer;
+
+    private float _groundResponse;
+    private float _groundOverspeedResponse;
+
     private bool _requestedJump;
     private bool _requestedSustainJump;
     private bool _canJump = true;
@@ -114,14 +121,19 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
 
         _groundMovementSpeed = data.GroundMovementSpeed;
         _airMovementSpeed = data.AirMovementSpeed;
-        _groundMovementSmooth = data.GroundMovementSmooth;
-        _airMovementSmooth = data.AirMovementSmooth;
+        //_groundMovementSmooth = data.GroundMovementSmooth;
+        //_airMovementSmooth = data.AirMovementSmooth;
         _jumpSpeed = data.JumpSpeed;
         _doubleJumpSpeed = data.DoubleJumpSpeed;
-        _smallJumpSpeed = data.SmallJumpSpeed;
+        _airAcceleration = data.AirAcceleration;
+        _airDrag = data.AirDrag;
+        _coyoteTime = data.CoyoteTime;
+        _groundOverspeedResponse = data.GroundOverspeedResponse;
+        _groundResponse = data.GroundResponse;
+        //_smallJumpSpeed = data.SmallJumpSpeed;
         _gravity = data.Gravity;
         _jumpSustainGravity = data.JumpSustainGravity;
-        _jumpSmooth = data.JumpSmooth;
+        //_jumpSmooth = data.JumpSmooth;
         _dashSpeed = data.DashSpeed;
         _dashTime = data.DashTime;
         _gravityInDash = data.GravityInDash;
@@ -224,7 +236,12 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
 
         if (isGrounded)
         {
+            _coyoteTimer = _coyoteTime;
             EndSlam();
+        }
+        else if (_coyoteTimer > 0)
+        {
+            _coyoteTimer -= deltaTime;
         }
 
         if (!isGrounded && wasGrounded)
@@ -259,7 +276,7 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
             _requestedDash = false;
         }
 
-        if (_requestedJump && !_motor.GroundingStatus.IsStableOnGround && !_canDoubleJump)
+        if (_requestedJump && !_motor.GroundingStatus.IsStableOnGround && !_canDoubleJump && _coyoteTimer <= 0f)
         {
             _requestedJump = false;
         }
@@ -334,7 +351,15 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
 
             if (!_isDashing)
             {
-                currentVelocity = Vector3.Lerp(currentVelocity, _groundedMovementDirection * _groundMovementSpeed, _groundMovementSmooth);
+                //currentVelocity = Vector3.Lerp(currentVelocity, _groundedMovementDirection * _groundMovementSpeed, _groundMovementSmooth);
+
+                Vector3 target = _groundedMovementDirection * _groundMovementSpeed;
+                bool hasInput = _requestedMovement.sqrMagnitude > 0.01f;
+                bool overspeed = currentVelocity.sqrMagnitude > _groundMovementSpeed * _groundMovementSpeed;
+
+                float response = (hasInput && overspeed) ? _groundOverspeedResponse : _groundResponse;
+                float t = 1f - Mathf.Exp(-response * deltaTime);
+                currentVelocity = Vector3.Lerp(currentVelocity, target, t);
 
                 var normVel = currentVelocity.normalized.magnitude;
                 CallRunAnimation(normVel);
@@ -342,15 +367,21 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
         }
         else
         {
+            //Vector3 horizontalVelocity = Vector3.ProjectOnPlane(currentVelocity, _motor.CharacterUp);
+            //Vector3 targetHorizontalVelocity = _requestedMovement * _airMovementSpeed;
+
+            //horizontalVelocity = Vector3.Lerp(horizontalVelocity, targetHorizontalVelocity, _airMovementSmooth);
+
+            //if (!_isDashing)
+            //{
+            //    currentVelocity = Vector3.Project(currentVelocity, _motor.CharacterUp) + horizontalVelocity;
+            //}
+
             Vector3 horizontalVelocity = Vector3.ProjectOnPlane(currentVelocity, _motor.CharacterUp);
-            Vector3 targetHorizontalVelocity = _requestedMovement * _airMovementSpeed;
+            horizontalVelocity = AirMove(horizontalVelocity, _requestedMovement, deltaTime);
 
-            horizontalVelocity = Vector3.Lerp(horizontalVelocity, targetHorizontalVelocity, _airMovementSmooth);
+            currentVelocity = Vector3.Project(currentVelocity, _motor.CharacterUp) + horizontalVelocity;
 
-            if (!_isDashing)
-            {
-                currentVelocity = Vector3.Project(currentVelocity, _motor.CharacterUp) + horizontalVelocity;
-            }
 
             //GRAVITY
             var effectivedGravity = _gravity;
@@ -365,13 +396,12 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
             }
 
             currentVelocity += _motor.CharacterUp * effectivedGravity * deltaTime;
-
-            //_oldGroundingStatus = false;
         }
 
         //JUMP
-        if (_motor.GroundingStatus.IsStableOnGround && _requestedJump && _canJump)
+        if ((_motor.GroundingStatus.IsStableOnGround || _coyoteTimer >= 0f) && _requestedJump && _canJump)
         {
+            _coyoteTimer = 0f;
             _playerInput?.ConsumeJumpBuffer();
 
             _requestedJump = false;
@@ -480,6 +510,30 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     }
 
     #endregion
+
+    private Vector3 AirMove(Vector3 velocity, Vector3 wishInput, float dt)
+    {
+        float oldSpeed = velocity.magnitude;
+        float wishSpeed = wishInput.magnitude * _airMovementSpeed;
+
+        if (wishSpeed > 0.01f)
+        {
+            Vector3 wishDir = wishInput.normalized;
+            float addSpeed = wishSpeed - Vector3.Dot(velocity, wishDir);
+            if (addSpeed > 0f)
+                velocity += wishDir * Mathf.Min(_airAcceleration * wishSpeed * dt, addSpeed);
+
+            float limit = Mathf.Max(_airMovementSpeed, oldSpeed);
+            if (velocity.magnitude > limit)
+                velocity = velocity.normalized * limit;
+        }
+        else
+        {
+            velocity = Vector3.MoveTowards(velocity, Vector3.zero, _airDrag * dt);
+        }
+
+        return velocity;
+    }
 
     private void EndSlam()
     {

@@ -10121,8 +10121,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdd4abcdfdd44fa4dabb027677f39e99, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxCameraAngleX: 90
-  minCameraAngleX: -90
+  maxCameraAngleX: 88
+  minCameraAngleX: -88
   moveAngleZ: -2.5
   moveFieldOfView: 110
   dashFieldOfView: 130
