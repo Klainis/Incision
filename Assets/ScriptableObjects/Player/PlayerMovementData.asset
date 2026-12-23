@@ -29,8 +29,8 @@ MonoBehaviour:
   slamSpeed: 130
   slamMinHeight: 7
   airAcceleration: 3
-  airDrag: 0.5
-  groundResponse: 40
+  airDrag: 0
+  groundResponse: 60
   groundOverspeedResponse: 8
   gravity: -70
   gravityInJumpUp: 0.8

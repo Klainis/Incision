@@ -47,14 +47,16 @@ Material:
     - _LightValue: 1
     - _LightValueAfter: 1.5
     - _LightValueBefore: 1.1
+    - _Pixelize: 0
     - _QueueControl: 0
     - _QueueOffset: 0
     - _addFloat: 0.5
     - _worldPixelSize: 15.1
     m_Colors:
     - _PosterizeSteps: {r: 56, g: 56, b: 56, a: 0}
-    - _Resolution: {r: 900, g: 560, b: 0, a: 0}
+    - _Resolution: {r: 500, g: 500, b: 0, a: 0}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!114 &8286069230466513333
 MonoBehaviour:
   m_ObjectHideFlags: 11
