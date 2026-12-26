@@ -16,7 +16,7 @@ namespace Incision.Room.Services
 {
     public class RoomController : IAsyncStartable, ITaggable, IDisposable
     {
-        public string LOG_TAG { get; } = "[GameFloorController]".AsTag(Color.Aqua.ToArgb().ToString());
+        public string LOG_TAG { get; } = "[GameFloorController]".AsTag(Color.Aqua.ToString());
         
         private RoomNode _node;
         private RoomView _view;
@@ -98,7 +98,8 @@ namespace Incision.Room.Services
             }
             _cleared = true;
             
-            if (_node.Template.Type == RoomType.MoneyArena || _node.Template.Type == RoomType.ArcanaArena)
+            if (_node.Template.Type is RoomType.MoneyArena or RoomType.ArcanaArena ||
+                (_node.Template.Type == RoomType.Boss && _enemySpawner.BossDefeated))
                 _eventBus.Publish(new SpawnTreasure(_node));
 
             RegisterPortals();

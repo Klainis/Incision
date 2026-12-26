@@ -1,19 +1,20 @@
-
-using System;
-using System.Threading;
-using System.Threading.Tasks;
 using Incision.Enemies.Components;
+using Incision.Enemies.Enums;
+using Incision.Enemies.Templates;
 using UnityEngine;
 
 namespace Incision.Enemies.Interfaces
 {
     public interface IEnemyAttack
     {
-        public float Damage { get; }
-        public float HitRange { get; }
-        public float OnHitRangeMultiplier { get; }
-        public float Cooldown { get; }
-        public bool CanAttack(Transform attackPoint, Transform target);
-        public Task Execute(Enemy enemy, Transform attackPoint, Transform target, CancellationToken ct);
+        EnemyAttackKind Kind { get; }
+        AttackTemplate Template { get; }
+        float LastReleaseTime { get; }
+        void RecordRelease(float time);
+        bool CanAttack(Vector3 origin, Transform target);
+        void Prepare(EnemyAttacker attacker, Vector3 aimPoint);
+        bool CanRelease(EnemyAttacker attacker, Transform target);
+        void Tick(EnemyAttacker attacker, float deltaTime);
+        void Release(EnemyAttacker attacker, Transform target);
     }
 }

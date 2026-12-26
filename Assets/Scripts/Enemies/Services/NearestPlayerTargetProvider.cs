@@ -17,9 +17,8 @@ namespace Incision.Enemies.Services
 
         public Transform GetTarget(Transform transform, float range)
         {
-            if (_target == null) return null;
-            float dist = Vector3.Distance(transform.position, _target.position);
-            return dist <= range ? _target : null;
+            if (!_target || !transform || range < 0f) return null;
+            return (transform.position - _target.position).sqrMagnitude <= range * range ? _target : null;
         }
     }
 }

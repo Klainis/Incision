@@ -1,3 +1,4 @@
+using Incision.Enemies.Components;
 using Incision.Interfaces;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,6 +10,8 @@ public class SlamAttack : MonoBehaviour
     private PlayerCharacter _playerCharacter;
     private PlayerStats _playerStatsData;
     private List<StatusEffectTemplate> _statusEffects;
+    private readonly HashSet<GameObject> _slamTargets = new();
+    private Collider[] _hits = new Collider[32];
 
     private float _slamDamage;
 
@@ -33,28 +36,30 @@ public class SlamAttack : MonoBehaviour
 
     private void DoSlamAttack(float slamHeight)
     {
-        Collider[] _hits = Physics.OverlapSphere(_slamOverlapPoint.position, _slamRadius);
+        int count;
+        while ((count = Physics.OverlapSphereNonAlloc(_slamOverlapPoint.position, _slamRadius, _hits)) == _hits.Length)
+            _hits = new Collider[_hits.Length * 2];
 
-        foreach (var hit in _hits)
+        int playerLayer = LayerMask.NameToLayer("Player");
+        for (int i = 0; i < count; i++)
         {
-            TakeDamage(hit.gameObject);
-            ApplyStun(hit.gameObject);
+            var hit = _hits[i];
+            _hits[i] = null;
+            if (!hit) continue;
+            var body = hit.attachedRigidbody;
+            var target = body ? body.gameObject : hit.gameObject;
+            if (target.layer == playerLayer || !_slamTargets.Add(target)) continue;
+            if (target.TryGetComponent(out IDamageable damageable))
+                damageable.TakeDamage(new(_slamDamage, gameObject, target, isSlam: true));
+            if (damageable is Health { IsAlive: false }) continue;
+            if (target && target.activeInHierarchy) ApplyStun(target);
         }
-    }
-
-    private void TakeDamage(GameObject hit)
-    {
-        if (hit.gameObject.TryGetComponent(out IDamageable damageable) &&
-                hit.gameObject.layer != LayerMask.NameToLayer("Player"))
-        {
-            damageable.TakeDamage(new(_slamDamage, gameObject, hit.gameObject));
-        }
+        _slamTargets.Clear();
     }
 
     private void ApplyStun(GameObject hit)
     {
-        if (hit.gameObject.TryGetComponent(out IStatusReceiver statusReceiver) &&
-                hit.gameObject.layer != LayerMask.NameToLayer("Player"))
+        if (_statusEffects != null && hit.TryGetComponent(out IStatusReceiver statusReceiver))
         {
             foreach (StatusEffectTemplate statusTemplate in _statusEffects)
                 statusReceiver.TryApplyStatus(statusTemplate, gameObject);

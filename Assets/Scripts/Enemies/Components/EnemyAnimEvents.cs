@@ -1,12 +1,14 @@
-using System;
 using UnityEngine;
 
 namespace Incision.Enemies.Components
 {
     public class EnemyAnimEvents : MonoBehaviour
     {
-        public event Action OnAttackHit;
+        private EnemyAttacker _attacker;
 
-        public void OnHit() => OnAttackHit?.Invoke();
+        public void Initialize(EnemyAttacker attacker) => _attacker = attacker;
+
+        public void OnDashStart() => _attacker?.OnDashStart();
+        public void OnHit() => _attacker?.OnHit();
     }
 }

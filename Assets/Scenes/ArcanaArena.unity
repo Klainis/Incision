@@ -2575,6 +2575,11 @@ MonoBehaviour:
   _enemySpawner: {fileID: 335552557}
   _portalSpawner: {fileID: 1364090355}
   _treasureSpawner: {fileID: 5986622763664037756}
+  _enemyAttackPools:
+    _closeLimit: 3
+    _rangedLimit: 2
+    _closeInterval: 0
+    _rangedInterval: 0
 --- !u!4 &566936922
 Transform:
   m_ObjectHideFlags: 0

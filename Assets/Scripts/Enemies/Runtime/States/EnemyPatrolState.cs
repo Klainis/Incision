@@ -1,50 +1,33 @@
 using Incision.Enemies.Components;
-using Incision.Enemies.Interfaces;
 using UnityEngine;
 
 namespace Incision.Enemies.Runtime.States
 {
-    public class EnemyPatrolState : EnemyStateBase
+    public sealed class EnemyPatrolState : EnemyStateBase
     {
-        private readonly EnemyMotor _motor;
-        private Vector3 _home;
-        private readonly ITargetProvider _targetProvider;
-        
-        private Transform target;
-        private Vector3 destination;
+        private readonly Vector3 _home;
+        private Vector3 _destination;
+        private float _until;
 
-        public EnemyPatrolState(EnemyBrain brain, Enemy enemy, ITargetProvider targetProvider) : base(brain, enemy)
-        {
-            _motor = enemy.Motor;
-            _targetProvider = targetProvider;
-        }
+        public EnemyPatrolState(EnemyBrain brain, Enemy enemy) : base(brain, enemy)
+            => _home = enemy.Transform.position;
 
         public override void Start()
         {
-            _home = Enemy.transform.position;
-            PickNewDestination();
+            Vector2 point = Random.insideUnitCircle * Brain.Profile.PatrolRadius;
+            _destination = _home + new Vector3(point.x, 0f, point.y);
+            _until = Time.time + 4f;
+            Enemy.Motor.MoveTo(_destination);
+            Enemy.View.SetSwitch("IsRunning", true);
         }
+
+        public override void Dispose() => Enemy.View.SetSwitch("IsRunning", false);
 
         public override void Tick()
         {
-            target = _targetProvider.GetTarget(Enemy.transform, Enemy.Stats.DetectionRadius);
-            if (target)
-            {
-                Brain.SetTarget(target);
-                Brain.ChangeState<EnemyChaseState>();
-                return;
-            }
-            
-            _motor.FaceTarget(destination);
-            if (_motor.ReachedDestination)
-                PickNewDestination();
-        }
-
-        private void PickNewDestination()
-        {
-            Vector2 rnd = Random.insideUnitCircle * Brain.Profile.PatrolRadius;
-            destination = _home + new Vector3(rnd.x, 0f, rnd.y);
-            _motor.MoveTo(destination);
+            if (Brain.Acquire()) Brain.ChangeState<EnemyAlertState>();
+            else if (Enemy.Motor.ReachedDestination || Time.time >= _until) Brain.ChangeState<EnemyIdleState>();
+            else Enemy.Motor.FaceTarget(_destination);
         }
     }
 }

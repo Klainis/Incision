@@ -26,9 +26,10 @@ namespace Incision.Enemies.Components
         [SerializeField] private Rigidbody _rigidbody;
         [SerializeField] private StatusEffectController _statusEffectController;
         
-        [Inject] private ITargetProvider _targetProvider;
-        [Inject] private INavMeshService _navMesh;
-        [Inject] private IEventBus _eventBus;
+        private INavMeshService _navMesh;
+
+        [Inject]
+        private void Construct(INavMeshService navMesh) => _navMesh = navMesh;
 
         private EnemyTemplate template;
         private Stats stats;
@@ -41,6 +42,7 @@ namespace Incision.Enemies.Components
         public NavMeshAgent Agent => _navMeshAgent;
         public EnemyAnimEvents AnimationEvents => _animEvents;
         public Stats Stats => stats;
+        internal Vector3 ArenaCenter { get; set; }
         public StatusEffectController StatusEffectController => _statusEffectController;
 
         public void Initialize(EnemyTemplate tpl)
@@ -58,19 +60,9 @@ namespace Incision.Enemies.Components
             _rigidbody.mass = stats.Mass;
 
             _motor.Initialize(this, stats, _navMesh);
-            _brain.Initialize(this, template.AIProfile, _health, _targetProvider);
-            
-            if (_attacker == null)
-            {
-                _attacker = gameObject.AddComponent<EnemyAttacker>();
-            }
-            _attacker.Initialize(this, template.Attacks);
-
-            if (_view == null)
-            {
-                _view = gameObject.AddComponent<EnemyView>();
-            }
             _view.Initialize(_motor, _animator);
+            _attacker.Initialize(this, template.Attacks);
+            _brain.Initialize(this, _health);
         }
     }
 }

@@ -34,6 +34,13 @@ namespace Incision.Enemies.Templates
         [SerializeField] private float _strafeRadius = 6f;
         [SerializeField] private float _strafeSwitchInterval = 2f;
 
+        [Header("Boss")]
+        [SerializeField] private bool _useBossPhases;
+        [SerializeField, Range(1f, 60f)] private float _projectileSpacing = 12f;
+
+        public bool UseBossPhases => _useBossPhases;
+        public float ProjectileSpacing => _projectileSpacing;
+
         public float FlyingCombatHeight => _flyingCombatHeight;
         public float StrafeRadius => _strafeRadius;
         public float StrafeSwitchInterval => _strafeSwitchInterval;

@@ -31,6 +31,13 @@ namespace Incision
 
         public void Publish<T>(T evt)
         {
+            if (EventTraits<T>.Silent)
+            {
+                if (_handlers.TryGetValue(typeof(T), out var handler))
+                    (handler as Action<T>)?.Invoke(evt);
+                return;
+            }
+
             switch (evt)
             {
                 case ILogEvent levt:
@@ -46,6 +53,11 @@ namespace Incision
 
             if (_handlers.TryGetValue(typeof(T), out var d))
                 (d as Action<T>)?.Invoke(evt);
+        }
+
+        private static class EventTraits<T>
+        {
+            public static bool Silent { get; } = typeof(ISilentEvent).IsAssignableFrom(typeof(T));
         }
 
         private void Log(ILogEvent levt)

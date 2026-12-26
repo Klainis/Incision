@@ -19,6 +19,8 @@ namespace Incision.Enemies.Components
         private Stats _stats;
         [Inject] private IEventBus _eventBus;
 
+        public bool IsAlive => _stats != null && _stats.CurrentHealth > 0;
+
         public void Initialize(Stats stats)
         {
             _stats = stats;
@@ -28,16 +30,20 @@ namespace Incision.Enemies.Components
 
         public void TakeDamage(DamageInfo info)
         {
-            if (_stats == null || _stats.CurrentHealth <= 0) return;
+            if (!IsAlive || ((info.Amount > 0f || info.IsSlam) && TryAbsorbHit())) return;
 
             var damage = Mathf.Max(0, info.Amount - _stats.Armor);
             _stats.CurrentHealth -= damage;
+            if (IsAlive) OnSurvivedHit(info, damage);
             OnDamaged?.Invoke(info, _stats.CurrentHealth, _stats.MaxHealth);
             _eventBus.Publish(new OnCreatureDamaged(info));
 
             if (_stats.CurrentHealth <= 0)
                 Die(info);
         }
+
+        protected virtual bool TryAbsorbHit() => false;
+        protected virtual void OnSurvivedHit(DamageInfo info, float damage) { }
 
         public void Heal(float amount)
         {
