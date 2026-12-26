@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Shorty
   m_EditorClassIdentifier: 
   _id: shorty
-  _prefab: {fileID: 0}
-  _stats: {fileID: 0}
-  _aiProfile: {fileID: 0}
+  _type: 3
+  _statusImmunities: 0
+  _prefab: {fileID: 8168722729318414369, guid: d70439e278406344391d96efd6452745, type: 3}
+  _stats: {fileID: 11400000, guid: 32b3fcce65971c04c86094bd91a8935b, type: 2}
+  _aiProfile: {fileID: 11400000, guid: 5d3fb856c2cd7b2489eb3e21598b9c8e, type: 2}
   _attacks: []
-  _tags: []

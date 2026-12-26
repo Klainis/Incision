@@ -1,4 +1,3 @@
-
 namespace Incision.Enemies.Enums
 {
     public enum EnemyType
@@ -6,6 +5,8 @@ namespace Incision.Enemies.Enums
         Melee,
         Ranged,
         Flying,
-        Support
+        Support,
+        Mobile,
+        Tank
     }
 }

@@ -24,3 +24,9 @@ MonoBehaviour:
     - Enemy: {fileID: 11400000, guid: 3b3fecc4162ffe24e92120d9bb2053f3, type: 2}
       Count: 5
       Interval: 50
+    - Enemy: {fileID: 11400000, guid: baa465ac78f61f7499fd368ce4649eb4, type: 2}
+      Count: 1
+      Interval: 50
+    - Enemy: {fileID: 11400000, guid: b04c840434aa6f74d92d35e1f4f7b906, type: 2}
+      Count: 1
+      Interval: 50

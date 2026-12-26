@@ -3298,6 +3298,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpawnPoint
       objectReference: {fileID: 0}
+    - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
+      propertyPath: allowedEnemies.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
+      propertyPath: 'allowedEnemies.Array.data[1]'
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
+      propertyPath: 'allowedEnemies.Array.data[2]'
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.5
@@ -4054,6 +4066,18 @@ PrefabInstance:
     - target: {fileID: 2224570146405622999, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_Name
       value: SpawnPoint (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
+      propertyPath: allowedEnemies.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
+      propertyPath: 'allowedEnemies.Array.data[1]'
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
+      propertyPath: 'allowedEnemies.Array.data[2]'
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7306,6 +7330,11 @@ MonoBehaviour:
   _enemySpawner: {fileID: 335552557}
   _portalSpawner: {fileID: 1364090355}
   _treasureSpawner: {fileID: 5986622763664037756}
+  _enemyAttackPools:
+    _closeLimit: 3
+    _rangedLimit: 2
+    _closeInterval: 0
+    _rangedInterval: 0
 --- !u!4 &566936922
 Transform:
   m_ObjectHideFlags: 0
@@ -14598,6 +14627,18 @@ PrefabInstance:
     - target: {fileID: 2224570146405622999, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_Name
       value: SpawnPoint (4)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
+      propertyPath: allowedEnemies.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
+      propertyPath: 'allowedEnemies.Array.data[1]'
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
+      propertyPath: 'allowedEnemies.Array.data[2]'
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.x
@@ -24895,6 +24936,18 @@ PrefabInstance:
     - target: {fileID: 2224570146405622999, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_Name
       value: SpawnPoint (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
+      propertyPath: allowedEnemies.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
+      propertyPath: 'allowedEnemies.Array.data[1]'
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
+      propertyPath: 'allowedEnemies.Array.data[2]'
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.x

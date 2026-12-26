@@ -1,6 +1,5 @@
-using System.Threading;
-using System.Threading.Tasks;
 using Incision.Enemies.Components;
+using Incision.Enemies.Enums;
 using Incision.Enemies.Structs;
 using Incision.Enemies.Templates;
 using Incision.Interfaces;
@@ -10,40 +9,43 @@ namespace Incision.Enemies.Runtime.Attacks
 {
     public class MeleeAttack : Attack
     {
-        private readonly string _animationTrigger;
-        
-        public MeleeAttack(MeleeAttackTemplate template) : base(template)
+        private readonly Collider[] _contacts = new Collider[4];
+        private bool _hit;
+        public override EnemyAttackKind Kind => EnemyAttackKind.Melee;
+
+        public MeleeAttack(MeleeAttackTemplate template) : base(template) { }
+        protected MeleeAttack(AttackTemplate template) : base(template) { }
+
+        public override bool CanAttack(Vector3 origin, Transform target)
         {
-            _animationTrigger = template.AnimationTrigger;
+            if (!target) return false;
+            var delta = target.position - origin;
+            if (Mathf.Abs(delta.y) > Template.HitRange + 1f) return false;
+            delta.y = 0f;
+            return delta.sqrMagnitude <= Template.HitRange * Template.HitRange;
         }
 
-        //TODO: Cancel attack when Malee enemy will be done
-        protected override Task PrepareAttack(Enemy enemy, Transform attackPoint, Transform target, CancellationToken ct)
-        {
-            if (!target) return Task.CompletedTask;
+        public override void Prepare(EnemyAttacker attacker, Vector3 aimPoint) => _hit = false;
 
-            var animEvents = enemy.AnimationEvents;
-            animEvents.OnAttackHit += ApplyDamage;
-            
-            var view = enemy.View;
-            view?.TriggerAttack(_animationTrigger);
-            return Task.CompletedTask;
-            
-            void ApplyDamage()
+        public override void Release(EnemyAttacker attacker, Transform target)
+        {
+            var box = attacker.Hitbox;
+            if (_hit || !box || !target) return;
+
+            // Animation events control when the authored shape can deal damage.
+            var pose = box.transform;
+            var size = Vector3.Scale(box.size, pose.lossyScale);
+            var halfExtents = new Vector3(Mathf.Abs(size.x), Mathf.Abs(size.y), Mathf.Abs(size.z)) * 0.5f;
+            int count = Physics.OverlapBoxNonAlloc(pose.TransformPoint(box.center), halfExtents, _contacts,
+                pose.rotation, 1 << target.gameObject.layer, QueryTriggerInteraction.Ignore);
+
+            for (int i = 0; i < count; i++)
             {
-                animEvents.OnAttackHit -= ApplyDamage;
-                var dist = Vector3.Distance(attackPoint.position, target.position);
-                if (dist > HitRange * OnHitRangeMultiplier) return;
-                
-                if (target.TryGetComponent<IDamageable>(out var damageable))
-                {
-                    damageable.TakeDamage(new DamageInfo
-                    (
-                        Damage,
-                        enemy.gameObject,
-                        target.gameObject
-                    ));
-                }
+                if (!_contacts[i].transform.IsChildOf(target) || !attacker.CanHit(target.position) ||
+                    !target.TryGetComponent<IDamageable>(out var damageable)) continue;
+                _hit = true;
+                damageable.TakeDamage(new DamageInfo(Template.Damage, attacker.gameObject, target.gameObject));
+                break;
             }
         }
     }

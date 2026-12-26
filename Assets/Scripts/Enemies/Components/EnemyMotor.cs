@@ -27,6 +27,8 @@ namespace Incision.Enemies.Components
         public abstract void Stop();
         public abstract bool Warp(Vector3 position);
         public abstract void FaceTarget(Vector3 position);
+        public virtual void FixedTick() { }
+
         public virtual void SetLocked(bool locked)
         {
             IsMovementLocked = locked;

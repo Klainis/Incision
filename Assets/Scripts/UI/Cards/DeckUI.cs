@@ -20,7 +20,7 @@ public class DeckUI : MonoBehaviour
     [SerializeField] private GameObject _arcanaPanel;
     [SerializeField] private Transform _arcanaListRoot;
     [SerializeField] private GameObject _arcanaItemPrefab;
-    [SerializeField] private InputActionReference _toggleAction; // Button, ����� ����������� � ������� ui �����
+    [SerializeField] private InputActionReference _toggleAction;
 
     private readonly List<DeckCardItem> _deckItems = new List<DeckCardItem>();
     private readonly List<DeckCardItem> _handItems = new List<DeckCardItem>();
@@ -56,6 +56,7 @@ public class DeckUI : MonoBehaviour
 
     private void OnEnable()
     {
+        if (!_hand) return;
         _hand.HandChanged += Refresh;
 
         if (_toggleAction == null) return;
@@ -66,7 +67,7 @@ public class DeckUI : MonoBehaviour
 
     private void OnDisable()
     {
-        _hand.HandChanged -= Refresh;
+        if (_hand) _hand.HandChanged -= Refresh;
 
         if (_toggleAction != null)
             _toggleAction.action.performed -= OnToggle;

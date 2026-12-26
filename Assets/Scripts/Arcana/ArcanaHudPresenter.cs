@@ -94,7 +94,7 @@ namespace Incision.Arcana
                 {
                     if (_player.ArcanaSlotPrefab == null)
                         break;
-                    _icons.Add(new IconView(Object.Instantiate(_player.ArcanaSlotPrefab, _player.ArcanaSlotsRoot).gameObject));
+                    _icons.Add(new IconView(Object.Instantiate(_player.ArcanaSlotPrefab, _player.ArcanaSlotsRoot)));
                 }
 
                 _icons[shown++].Show(slot.Definition);

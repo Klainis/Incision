@@ -35,7 +35,7 @@ public class UIEffectManager : MonoBehaviour
     {
         if ((_baseDamagePopupPrefab == null || _critDamagePopupPrefab == null) || _damageCanvas == null)
         {
-            Debug.LogWarning("UIEffectManager: �� ��������� ������ Popup ��� Canvas!");
+            Debug.LogWarning("UIEffectManager: Missing damage popup prefab or canvas.");
             return;
         }
         var selectedPrefab = isCrit ? _critDamagePopupPrefab : _baseDamagePopupPrefab;
@@ -45,6 +45,8 @@ public class UIEffectManager : MonoBehaviour
 
     public void ShowBloodScreen()
     {
+        if (!_bloodScreenCanvasGroup) return;
+
         if (_bloodScreenCoroutine != null)
         {
             StopCoroutine(_bloodScreenCoroutine);
@@ -69,9 +71,16 @@ public class UIEffectManager : MonoBehaviour
             _bloodScreenCanvasGroup.alpha = alpha;
 
             yield return null;
+
+            if (!_bloodScreenCanvasGroup)
+            {
+                _bloodScreenCoroutine = null;
+                yield break;
+            }
         }
 
         _bloodScreenCanvasGroup.alpha = 0f;
         _bloodScreenObject.SetActive(false);
+        _bloodScreenCoroutine = null;
     }
 }

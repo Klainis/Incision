@@ -1,4 +1,3 @@
-using Incision.Arcana;
 using Incision.Enemies.Components;
 using Incision.Events;
 using Incision.Interfaces;
@@ -48,7 +47,7 @@ namespace Incision
         [SerializeField] private StaminaBarsUI _standingBarsUI;
         [SerializeField] private CardHandHUD _handHUD;
         [SerializeField] private Transform _arcanaSlotsRoot;
-        [SerializeField] private ArcanaChoiceItem _arcanaSlotPrefab;
+        [SerializeField] private GameObject _arcanaSlotPrefab;
         [SerializeField] private Transform _arcanaAbilitiesRoot;
         [SerializeField] private GameObject _arcanaAbilityPrefab;
 
@@ -70,7 +69,7 @@ namespace Incision
         public CardHand Hand => _hand;
         public CardInHandVisual InHandVisual => _inHandVisual;
         public Transform ArcanaSlotsRoot => _arcanaSlotsRoot;
-        public ArcanaChoiceItem ArcanaSlotPrefab => _arcanaSlotPrefab;
+        public GameObject ArcanaSlotPrefab => _arcanaSlotPrefab;
         public Transform ArcanaAbilitiesRoot => _arcanaAbilitiesRoot;
         public GameObject ArcanaAbilityPrefab => _arcanaAbilityPrefab;
 

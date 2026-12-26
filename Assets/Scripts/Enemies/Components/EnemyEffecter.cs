@@ -46,6 +46,7 @@ public class EnemyEffector : MonoBehaviour
 
     private void OnDisable()
     {
+        if (_enemyHealth == null) return;
         _enemyHealth.OnDamaged -= OnDamaged;
         _enemyHealth.OnDamaged -= _healthBar.TakeDamage;
         _enemyHealth.OnDied -= DieBloodExplosion;

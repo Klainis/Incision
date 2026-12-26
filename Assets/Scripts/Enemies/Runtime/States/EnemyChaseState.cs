@@ -1,65 +1,26 @@
 using Incision.Enemies.Components;
-using Incision.Enemies.Enums;
-using UnityEngine;
+using Incision.Enemies.Runtime.Behaviors;
 
 namespace Incision.Enemies.Runtime.States
 {
-    public class EnemyChaseState : EnemyStateBase
+    public sealed class EnemyChaseState : EnemyStateBase
     {
-        private readonly EnemyMotor _motor;
-        private readonly EnemyAttacker _attacker;
-        private readonly EnemyView _view;
-        
-        private Transform _target;
+        private readonly EnemyBehavior _behavior;
 
-        public EnemyChaseState(EnemyBrain brain, Enemy enemy) : base(brain, enemy)
-        {
-            _motor = enemy.Motor;
-            _attacker = enemy.Attacker;
-            _view = enemy.View;
-        }
-
-        public override void Start()
-        {
-            _view.SetSwitch("IsRunning", true);
-            _target = Brain.CurrentTarget;
-        }
-
-        public override void Dispose()
-        {
-            _view.SetSwitch("IsRunning", false);
-            _target = null;
-            base.Dispose();
-        }
+        internal EnemyChaseState(EnemyBrain brain, Enemy enemy, EnemyBehavior behavior)
+            : base(brain, enemy) => _behavior = behavior;
 
         public override void Tick()
         {
-            if (!_target)
+            if (!Brain.HasTarget)
             {
-                Brain.ChangeState<EnemyPatrolState>();
+                Brain.ChangeState<EnemyIdleState>();
                 return;
             }
 
-            float dist = Vector3.Distance(Enemy.transform.position, _target.position);
-            if (dist > Enemy.Stats.LoseTargetRadius)
-            {
-                Brain.SetTarget(null);
-                Brain.ChangeState<EnemyPatrolState>();
-                return;
-            }
-
-            if (_attacker && _attacker.IsInRange(_target))
-            {
-                if (Enemy.Template.Type == EnemyType.Flying && 
-                    Brain.HasState<EnemyStrafeState>())
-                    Brain.ChangeState<EnemyStrafeState>();
-                else
-                    Brain.ChangeState<EnemyAttackState>();
-                return;
-            }
-            
-            _motor.FaceTarget(_target.position);
-            _motor.MoveTo(_target.position);
+            _behavior.Chase(Brain.CurrentTarget);
         }
+
+        public override void Dispose() => _behavior.Stop();
     }
 }

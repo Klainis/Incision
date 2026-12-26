@@ -3,51 +3,15 @@ using UnityEngine;
 
 namespace Incision.Enemies.Runtime.States
 {
-    public class EnemyAttackState : EnemyStateBase
+    public sealed class EnemyAttackState : EnemyStateBase
     {
-        private readonly EnemyMotor _motor;
-        private readonly EnemyAttacker _attacker;
-        
-        private Transform target;
-
-        public EnemyAttackState(EnemyBrain brain, Enemy enemy) : base(brain, enemy)
-        {
-            _motor = enemy.Motor;
-            _attacker = enemy.Attacker;
-        }
-
-        public override void Start()
-        {
-            _motor.Stop();
-            target = Brain.CurrentTarget;
-        }
-
-        public override void Dispose()
-        {
-            target = null;
-            base.Dispose();
-        }
+        public EnemyAttackState(EnemyBrain brain, Enemy enemy) : base(brain, enemy) { }
 
         public override void Tick()
         {
-            if (_attacker.IsAttacking)
-                return;
-            
-            if (!target)
-            {
-                Brain.ChangeState<EnemyPatrolState>();
-                return;
-            }
-
-            _motor.FaceTarget(target.position);
-
-            if (!_attacker.IsInRange(target))
-            {
-                Brain.ChangeState<EnemyChaseState>();
-                return;
-            }
-            
-            _ = _attacker.TryAttack(target);
+            Enemy.Attacker.Tick(Time.deltaTime);
+            if (Brain.CurrentState == this && Enemy.Attacker.HasReleased && Enemy.Attacker.IsComplete)
+                Brain.CompleteAttack();
         }
     }
 }

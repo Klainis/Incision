@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Drumstick
   m_EditorClassIdentifier: 
   _id: drumstick
-  _prefab: {fileID: 0}
-  _stats: {fileID: 0}
-  _aiProfile: {fileID: 0}
-  _attacks: []
-  _tags: []
+  _type: 4
+  _statusImmunities: 0
+  _prefab: {fileID: 3867676548149632136, guid: e002865069550e4479ce9a6d6b136182, type: 3}
+  _stats: {fileID: 11400000, guid: 6ee56203fa5a9ec4fba171c093e2bba1, type: 2}
+  _aiProfile: {fileID: 11400000, guid: b9070e31becf7974fbb41752f4bc4376, type: 2}
+  _attacks:
+  - {fileID: 11400000, guid: dcbff91deb6575840b5c40286526fc5f, type: 2}

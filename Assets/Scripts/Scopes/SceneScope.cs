@@ -3,6 +3,7 @@ using Incision.Arcana;
 using Incision.Enemies.Components;
 using Incision.Enemies.Runtime;
 using Incision.Enemies.Services;
+using Incision.Enemies.Templates;
 using Incision.Extensions;
 using Incision.Portal;
 using Incision.Portal.Components;
@@ -28,6 +29,7 @@ namespace Incision.Scopes
         [SerializeField] private EnemySpawner _enemySpawner;
         [SerializeField] private PortalSpawner _portalSpawner;
         [SerializeField] private TreasureSpawner _treasureSpawner;
+        [SerializeField] private EnemyAttackPoolProfile _enemyAttackPools = new();
         
         protected override void Configure(IContainerBuilder builder)
         {
@@ -38,6 +40,14 @@ namespace Incision.Scopes
                 .WithParameter(_player.transform)
                 .AsImplementedInterfaces();
             builder.Register<NavMeshService>(Lifetime.Scoped).AsImplementedInterfaces();
+            builder.Register<EnemyPerception>(Lifetime.Scoped);
+            builder.Register<EnemyPositionSlots>(Lifetime.Scoped);
+            builder.Register<EnemyAttackTokens>(Lifetime.Scoped)
+                .WithParameter("closeLimit", _enemyAttackPools.CloseLimit)
+                .WithParameter("rangedLimit", _enemyAttackPools.RangedLimit)
+                .WithParameter("closeInterval", _enemyAttackPools.CloseInterval)
+                .WithParameter("rangedInterval", _enemyAttackPools.RangedInterval);
+            builder.RegisterEntryPoint<EnemySimulation>(Lifetime.Scoped).AsSelf();
             builder.Register<ArcanaCombatModifiers>(Lifetime.Scoped);
             builder.RegisterEntryPoint<ArcanaHudPresenter>(Lifetime.Scoped).WithParameter(_player);
             

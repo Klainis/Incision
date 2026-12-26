@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using Incision.Enemies.Runtime;
+using Incision.Enemies.Enums;
 using Incision.Enemies.Structs.Events;
 using Incision.Enemies.Templates;
 using Incision.Extensions;
@@ -9,98 +9,120 @@ using Incision.Interfaces;
 using Incision.Structs.Events;
 using UnityEngine;
 using VContainer;
-using Random = UnityEngine.Random;
 
 namespace Incision.Enemies.Components
 {
     public class EnemySpawner : MonoBehaviour, ITaggable
     {
         public string LOG_TAG { get; } = "[Enemy Spawner]".AsTag(Color.magenta);
-        
+
         [SerializeField] private WavePatternTemplate _waveTemplate;
         [SerializeField] private List<EnemySpawnpoint> _spawnPoints;
+        [SerializeField] private Transform _arenaCenter;
+        [SerializeField, Min(1)] private int _spawnBudgetPerFrame = 8;
 
-        [Inject] private EnemyFactory _factory;
-        [Inject] private IEventBus _eventBus;
-        
-        private int enemiesSpawned = 0;
-        private List<Enemy> _enemies = new List<Enemy>();
+        private readonly HashSet<Enemy> _enemies = new();
+        private readonly List<EnemySpawnpoint> _allowed = new();
+        private EnemyFactory _factory;
+        private IEventBus _eventBus;
+        private int _enemiesSpawned;
         private bool _finishedSpawning;
+        private int _budgetFrame = -1;
+        private int _spawnedThisFrame;
 
-        void Start()
+        public bool BossDefeated { get; private set; }
+
+        [Inject]
+        private void Construct(EnemyFactory factory, IEventBus eventBus)
         {
-            _eventBus?.Subscribe<OnCreatureDied>(OnCreatureDied);
+            _factory = factory;
+            _eventBus = eventBus;
+            _eventBus.Subscribe<OnCreatureDied>(OnCreatureDied);
         }
 
-        void OnDestroy()
-        {
-            _eventBus?.Unsubscribe<OnCreatureDied>(OnCreatureDied);
-        }
+        private void OnDestroy() => _eventBus?.Unsubscribe<OnCreatureDied>(OnCreatureDied);
 
         public async Task StartSpawning()
         {
-            await SpawnRoutine();
-            _finishedSpawning = true;
-            PublishEnemyCount();
-        }
-
-        private async Task SpawnRoutine()
-        {
-            foreach (var wave in _waveTemplate.Waves)
+            var cancellation = destroyCancellationToken;
+            try
             {
-                await Task.Delay(wave.StartDelay);
-                _eventBus.Publish(new OnWaveStarted(wave));
-                await SpawnWave(wave.Entries);
-                _eventBus.Publish(new OnWaveEnded(wave));
-            }
-        }
-
-        private async Task SpawnWave(List<SpawnEntry> entries)
-        {
-            foreach (var entry in entries)
-            {
-                var allowedList = _spawnPoints.Where(sp => sp != null && sp.IsAllowed(entry.Enemy.Type)).ToArray();
-                if (allowedList.Length == 0)
+                foreach (var wave in _waveTemplate.Waves)
                 {
-                    _eventBus.Publish(new LogError(LOG_TAG, $"Failed to spawn {entry.Enemy.Id.AsTag(Color.red)}. There is no spawn points for them to spawn."));
-                    continue;
-                }
+                    if (wave.StartDelay > 0) await Awaitable.WaitForSecondsAsync(wave.StartDelay * 0.001f, cancellation);
+                    _eventBus.Publish(new OnWaveStarted(wave));
+                    foreach (var entry in wave.Entries)
+                    {
+                        if (!PreparePoints(entry.Enemy)) continue;
+                        for (int i = 0; i < entry.Count; ++i)
+                        {
+                            while (Time.timeScale <= 0f || (_budgetFrame == Time.frameCount &&
+                                   _spawnedThisFrame >= Mathf.Max(1, _spawnBudgetPerFrame)))
+                                await Awaitable.NextFrameAsync(cancellation);
+                            if (_budgetFrame != Time.frameCount)
+                            {
+                                _budgetFrame = Time.frameCount;
+                                _spawnedThisFrame = 0;
+                            }
 
-                await SpawnEnemy(entry.Enemy, entry.Count, entry.Interval, allowedList);
+                            var point = _allowed[i % _allowed.Count].transform;
+                            var enemy = _factory.Create(entry.Enemy, point.position, point.rotation, transform);
+                            if (entry.Enemy.Type == EnemyType.Tank) enemy.ArenaCenter = GetArenaCenter();
+                            _enemies.Add(enemy);
+                            _enemiesSpawned++;
+                            _spawnedThisFrame++;
+                            PublishEnemyCount();
+                            if (entry.Interval > 0)
+                                await Awaitable.WaitForSecondsAsync(entry.Interval * 0.001f, cancellation);
+                        }
+                    }
+                    _eventBus.Publish(new OnWaveEnded(wave));
+                }
+                _finishedSpawning = true;
+                PublishEnemyCount();
             }
+            catch (System.OperationCanceledException) when (cancellation.IsCancellationRequested) { }
         }
 
-        private async Task SpawnEnemy(EnemyTemplate tpl, int count, int interval, Spawnpoint[] points)
+        private Vector3 GetArenaCenter()
         {
-            var order = points.OrderBy(_ => Random.value).ToArray();
+            if (_arenaCenter) return _arenaCenter.position;
+            Vector3 center = Vector3.zero;
+            foreach (var point in _allowed) center += point.transform.position;
+            return center / _allowed.Count;
+        }
 
-            for (var i = 0; i < count; i++)
+        private bool PreparePoints(EnemyTemplate template)
+        {
+            if (!template || !template.Prefab || !template.Stats || !template.AIProfile)
             {
-                var point = order[i % order.Length];
-
-                _eventBus.Publish(new Log(LOG_TAG, $"Spawning {$"{tpl.Id}_{i}".AsTag(Color.red)}"));
-                var enemy = _factory.Create(tpl, point.transform.position, point.transform.rotation, transform);
-                _enemies.Add(enemy);
-                enemiesSpawned++;
-                PublishEnemyCount();
-                await Task.Delay(interval);
+                _eventBus.Publish(new Log(LOG_TAG, $"Skipping incomplete enemy template: {template}."));
+                return false;
             }
+
+            _allowed.Clear();
+            foreach (var point in _spawnPoints)
+            {
+                if (!point || !point.IsAllowed(template.Type)) continue;
+                int index = Random.Range(0, _allowed.Count + 1);
+                _allowed.Add(point);
+                _allowed[_allowed.Count - 1] = _allowed[index];
+                _allowed[index] = point;
+            }
+            if (_allowed.Count > 0) return true;
+            _eventBus.Publish(new Log(LOG_TAG, $"No spawn points allow {template.Id}."));
+            return false;
         }
 
         private void OnCreatureDied(OnCreatureDied evt)
         {
-            if (!evt.Target.TryGetComponent(out Enemy enemy))
-                return;
-
-            if (!_enemies.Remove(enemy))
-                return;
-
+            if (!evt.Target || !evt.Target.TryGetComponent(out Enemy enemy) || !_enemies.Remove(enemy)) return;
+            if (enemy.Template.AIProfile is FlyingEnemyAITemplate { UseBossPhases: true })
+                BossDefeated = true;
             PublishEnemyCount();
         }
 
         private void PublishEnemyCount()
-        {
-            _eventBus.Publish(new OnEnemyCountChanged(this, _enemies.Count, enemiesSpawned, _finishedSpawning));
-        }
+            => _eventBus.Publish(new OnEnemyCountChanged(this, _enemies.Count, _enemiesSpawned, _finishedSpawning));
     }
 }

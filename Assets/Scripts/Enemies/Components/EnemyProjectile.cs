@@ -16,7 +16,7 @@ namespace Incision.Enemies.Components
         {
             base.OnTargetCollision(collision, damageable);
 
-            damageable.TakeDamage(new(Damage, _owner, collision.gameObject, IsCrit));
+            damageable.TakeDamage(new(Damage, _owner ? _owner : null, collision.gameObject, IsCrit));
         }
 
         protected override void OnOtherCollision(Collision collision)

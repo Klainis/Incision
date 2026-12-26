@@ -1,33 +1,22 @@
-﻿using Incision.Enemies.Components;
-using Incision.Enemies.Runtime.States;
-using UnityEngine;
+using Incision.Enemies.Components;
 
 namespace Incision.Enemies.Runtime.States
 {
-    public class EnemyStunState : EnemyStateBase
+    public sealed class EnemyStunState : EnemyStateBase
     {
-        private readonly EnemyMotor _motor;
-        private readonly EnemyAttacker _attacker;
-        private readonly EnemyView _view;
-
-        public EnemyStunState(EnemyBrain brain, Enemy enemy) : base(brain, enemy)
-        { 
-            _motor = enemy.Motor;
-            _attacker = enemy.Attacker;
-            _view = enemy.View;
-        }
+        public EnemyStunState(EnemyBrain brain, Enemy enemy) : base(brain, enemy) { }
 
         public override void Start()
         {
-            _attacker.CancelAttack();
-            _motor.SetLocked(true);
-            _view.ResetTriggers();
-            _view.SetSwitch("IsStunned", true);
+            Enemy.Motor.SetLocked(true);
+            Enemy.View.ResetTriggers();
+            Enemy.View.SetSwitch("IsStunned", true);
         }
+
         public override void Dispose()
         {
-            _motor.SetLocked(false);
-            _view.SetSwitch("IsStunned", false);
+            Enemy.Motor.SetLocked(false);
+            Enemy.View.SetSwitch("IsStunned", false);
         }
     }
 }
