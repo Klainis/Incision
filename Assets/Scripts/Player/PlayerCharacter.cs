@@ -42,6 +42,8 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
 
     private Vector3 _dashDirection;
 
+    private Vector3 _currentVelocity;
+
     private float _groundMovementSpeed;
     private float _airMovementSpeed;
     private float _groundMovementSmooth;
@@ -65,7 +67,8 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     private float _slamStartY = 0;
 
     private float _airAcceleration;
-    private float _airDrag;
+    private float _airBrake;
+    private float _airOverspeedDrag;
     private float _coyoteTime, _coyoteTimer;
 
     private float _groundResponse;
@@ -91,6 +94,7 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
 
     public bool IsDashing {  get { return _isDashing; } }
     public Transform GetCameraTarget() => _cameraTarget;
+    public Vector3 CurrentVelocity { get { return _currentVelocity; } }
 
     private Coroutine _dashCoroutine;
     private Coroutine _dashCoolDownCoroutine;
@@ -126,7 +130,8 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
         _jumpSpeed = data.JumpSpeed;
         _doubleJumpSpeed = data.DoubleJumpSpeed;
         _airAcceleration = data.AirAcceleration;
-        _airDrag = data.AirDrag;
+        _airBrake = data.AirBrake;
+        _airOverspeedDrag = data.AirOverSpeedDrag;
         _coyoteTime = data.CoyoteTime;
         _groundOverspeedResponse = data.GroundOverspeedResponse;
         _groundResponse = data.GroundResponse;
@@ -437,6 +442,8 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
             currentVelocity += _motor.CharacterUp * (targetVerticalSpeed - currentVerticalSpeed);
         }
 
+        _currentVelocity = currentVelocity;
+
         ////JUMP STOP
         //if(_isJumpingUp && !_requestedSustainJump)
         //{
@@ -513,23 +520,30 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
 
     private Vector3 AirMove(Vector3 velocity, Vector3 wishInput, float dt)
     {
-        float oldSpeed = velocity.magnitude;
-        float wishSpeed = wishInput.magnitude * _airMovementSpeed;
+        float speed = velocity.magnitude;
+        if (speed > _airMovementSpeed)
+        {
+            float newSpeed = Mathf.Max(_airMovementSpeed, speed - _airOverspeedDrag * dt);
+            velocity *= newSpeed / speed;
+        }
+        float limit = Mathf.Max(_airMovementSpeed, velocity.magnitude);
 
-        if (wishSpeed > 0.01f)
+        if (wishInput.sqrMagnitude > 0.0001f)
         {
             Vector3 wishDir = wishInput.normalized;
+            float wishSpeed = wishInput.magnitude * _airMovementSpeed;
             float addSpeed = wishSpeed - Vector3.Dot(velocity, wishDir);
             if (addSpeed > 0f)
                 velocity += wishDir * Mathf.Min(_airAcceleration * wishSpeed * dt, addSpeed);
 
-            float limit = Mathf.Max(_airMovementSpeed, oldSpeed);
             if (velocity.magnitude > limit)
                 velocity = velocity.normalized * limit;
         }
         else
         {
-            velocity = Vector3.MoveTowards(velocity, Vector3.zero, _airDrag * dt);
+            float s = velocity.magnitude;
+            if (s > 0.001f && s <= _airMovementSpeed)
+                velocity *= Mathf.Max(0f, s - _airBrake * dt) / s;
         }
 
         return velocity;

@@ -39,7 +39,8 @@ public class PlayerMovementData : ScriptableObject
 
     [Header("Air Control")]
     [SerializeField] private float airAcceleration = 10f;
-    [SerializeField] private float airDrag = 6f;
+    [SerializeField] private float airBrake = 80f; //торможение без ввода
+    [SerializeField] private float airOverspeedDrag = 8f; //гащение импульса
 
     [Header("Ground")]
     [SerializeField] private float groundResponse = 80f;
@@ -73,7 +74,8 @@ public class PlayerMovementData : ScriptableObject
     public float SlamSpeed => slamSpeed;
     public float SlamMinHeight => slamMinHeight;
     public float AirAcceleration => airAcceleration;
-    public float AirDrag => airDrag;
+    public float AirBrake => airBrake;
+    public float AirOverSpeedDrag => airOverspeedDrag;
     public float GroundResponse => groundResponse;
     public float GroundOverspeedResponse => groundOverspeedResponse;
 }
