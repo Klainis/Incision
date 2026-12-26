@@ -72,7 +72,7 @@ public class PlayerCamera : MonoBehaviour
         {
             _currentField = Mathf.Lerp(_currentField, dashFieldOfView, _offsetSmooth);
         }
-        else if (input.Move.y > 0)
+        else if (Mathf.Abs(_playerCharacter.CurrentVelocity.z) > 0)
         {
             _currentField = Mathf.Lerp(_currentField, moveFieldOfView, _offsetSmooth);
         }

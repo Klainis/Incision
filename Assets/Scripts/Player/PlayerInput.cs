@@ -82,7 +82,6 @@ public class PlayerInput : MonoBehaviour
             Rotation = _playerCamera.transform.rotation,
             Move = playerInput.Move.ReadValue<Vector2>(),
             Jump = _jumpTimeBuffer > 0,
-            //JumpSustain = playerInput.Jump.IsPressed(),
             Dash = playerInput.Dash.WasPressedThisFrame(),
             Slam = playerInput.Slam.WasPressedThisFrame(),
         };

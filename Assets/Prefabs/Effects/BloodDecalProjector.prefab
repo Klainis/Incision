@@ -52,11 +52,16 @@ MonoBehaviour:
   m_EndAngleFade: 180
   m_UVScale: {x: 1, y: 1}
   m_UVBias: {x: 0, y: 0}
-  m_DecalLayerMask: 4294967295
+  m_RenderingLayerMask:
+    serializedVersion: 0
+    m_Bits: 4294967295
   m_ScaleMode: 0
   m_Offset: {x: 0, y: 0, z: 0.4}
   m_Size: {x: 8, y: 8, z: 0.1}
-  m_FadeFactor: 0.4
+  m_FadeFactor: 0.7
+  m_VisibleInScene: 1
+  version: 1
+  m_DecalLayerMask: 4294967295
 --- !u!114 &-4093837153445898206
 MonoBehaviour:
   m_ObjectHideFlags: 0

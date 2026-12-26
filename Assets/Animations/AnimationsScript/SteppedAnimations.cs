@@ -22,7 +22,7 @@ public class SteppedAnimations : MonoBehaviour
         {
             if (animatorSet.animator == null)
             {
-                Debug.LogError($"[SteppedAnimation.cs] : Absent Animator");
+                Debug.LogError($"[SteppedAnimation.cs] : Missing Animator");
                 continue;
             }
 

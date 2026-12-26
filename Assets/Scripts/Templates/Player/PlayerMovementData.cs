@@ -12,17 +12,18 @@ public class PlayerMovementData : ScriptableObject
     [Header("Movement")]
     [SerializeField] private float groundMovementSpeed = 20f;
     [SerializeField] private float airMovementSpeed = 20f;
-    [SerializeField][Range(0f, 1f)] private float groundMovementSmooth = 0.8f;
-    [SerializeField][Range(0f, 1f)] private float airMovementSmooth = 0.25f;
+    //[SerializeField][Range(0f, 1f)] private float groundMovementSmooth = 0.8f;
+    //[SerializeField][Range(0f, 1f)] private float airMovementSmooth = 0.25f;
 
     [Header("Jump")]
     [SerializeField] private float jumpSpeed = 20f;
     [SerializeField] private float doubleJumpSpeed = 20f;
-    [SerializeField] private float smallJumpSpeed = 5f;
+    //[SerializeField] private float smallJumpSpeed = 5f;
     [SerializeField] private float jumpBufferTime = 0.14f;
 
     [Space]
-    [SerializeField][Range(0f, 1f)] private float _jumpSmoothStopper = 0.1f;
+    [SerializeField] private float _coyoteTime = 0.015f;
+    //[SerializeField][Range(0f, 1f)] private float _jumpSmoothStopper = 0.1f;
 
     [Header("Dash")]
     [SerializeField] private float dashSpeed = 40f;
@@ -36,6 +37,15 @@ public class PlayerMovementData : ScriptableObject
     [SerializeField] private float slamSpeed = 60f;
     [SerializeField] private float slamMinHeight = 1.5f;
 
+    [Header("Air Control")]
+    [SerializeField] private float airAcceleration = 10f;
+    [SerializeField] private float airBrake = 80f; //торможение без ввода
+    [SerializeField] private float airOverspeedDrag = 8f; //гащение импульса
+
+    [Header("Ground")]
+    [SerializeField] private float groundResponse = 80f;
+    [SerializeField] private float groundOverspeedResponse = 8f;
+
     [Header("Gravity")]
     [SerializeField] private float gravity = -90f;
     [SerializeField][Range(0f, 1f)] private float gravityInJumpUp = 0.4f;
@@ -45,14 +55,15 @@ public class PlayerMovementData : ScriptableObject
     public float CameraMoveSmooth => cameraMoveOffsetSmooth;
     public float GroundMovementSpeed => groundMovementSpeed;
     public float AirMovementSpeed => airMovementSpeed;
-    public float GroundMovementSmooth => groundMovementSmooth;
-    public float AirMovementSmooth => airMovementSmooth;
+    //public float GroundMovementSmooth => groundMovementSmooth;
+    //public float AirMovementSmooth => airMovementSmooth;
     public float JumpSpeed => jumpSpeed;
+    public float CoyoteTime => _coyoteTime;
     public float DoubleJumpSpeed => doubleJumpSpeed;
-    public float SmallJumpSpeed => smallJumpSpeed;
+    //public float SmallJumpSpeed => smallJumpSpeed;
     public float Gravity => gravity;
     public float JumpSustainGravity => gravityInJumpUp;
-    public float JumpSmooth => _jumpSmoothStopper;
+    //public float JumpSmooth => _jumpSmoothStopper;
     public float DashSpeed => dashSpeed;
     public float DashTime => dashTime;
     public float GravityInDash => gravityInDash;
@@ -62,4 +73,9 @@ public class PlayerMovementData : ScriptableObject
     public float JumpBufferTime => jumpBufferTime;
     public float SlamSpeed => slamSpeed;
     public float SlamMinHeight => slamMinHeight;
+    public float AirAcceleration => airAcceleration;
+    public float AirBrake => airBrake;
+    public float AirOverSpeedDrag => airOverspeedDrag;
+    public float GroundResponse => groundResponse;
+    public float GroundOverspeedResponse => groundOverspeedResponse;
 }

@@ -13,17 +13,20 @@ public class SlamAttack : MonoBehaviour
     private readonly HashSet<GameObject> _slamTargets = new();
     private Collider[] _hits = new Collider[32];
 
+    private PlayerEffector _effector;
+
     private float _slamDamage;
 
     private float _slamRadius;
 
-    public void Initialize(PlayerCharacter character, PlayerStats stats)
+    public void Initialize(PlayerCharacter character, PlayerStats stats, PlayerEffector effector)
     {
         _playerCharacter = character;
         _playerStatsData = stats;
         _statusEffects = stats?.SlamStatusEffects;
+        _effector = effector;
 
-        _slamDamage = stats.SlamDamage;
+        _slamDamage = _playerStatsData.SlamDamage;
         _slamRadius = _playerStatsData.SlamOverlapRadius;
 
         _playerCharacter.SlamLamded += DoSlamAttack;
@@ -36,6 +39,8 @@ public class SlamAttack : MonoBehaviour
 
     private void DoSlamAttack(float slamHeight)
     {
+        _effector.InstantiateShockwave(_slamOverlapPoint.position);
+
         int count;
         while ((count = Physics.OverlapSphereNonAlloc(_slamOverlapPoint.position, _slamRadius, _hits)) == _hits.Length)
             _hits = new Collider[_hits.Length * 2];

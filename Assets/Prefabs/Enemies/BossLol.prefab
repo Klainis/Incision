@@ -721,6 +721,14 @@ PrefabInstance:
       propertyPath: _barObject
       value: 
       objectReference: {fileID: 1446626207930033929}
+    - target: {fileID: 2217408256758184611, guid: d153708eba7ce8144a3f736c3b6c5243, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 5.8447
+      objectReference: {fileID: 0}
+    - target: {fileID: 2217408256758184611, guid: d153708eba7ce8144a3f736c3b6c5243, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2787120871785485900, guid: d153708eba7ce8144a3f736c3b6c5243, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -820,6 +828,42 @@ PrefabInstance:
     - target: {fileID: 5130933474402493369, guid: d153708eba7ce8144a3f736c3b6c5243, type: 3}
       propertyPath: m_Name
       value: EnemyHealth
+      objectReference: {fileID: 0}
+    - target: {fileID: 6045564878983568213, guid: d153708eba7ce8144a3f736c3b6c5243, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 5.8447
+      objectReference: {fileID: 0}
+    - target: {fileID: 6045564878983568213, guid: d153708eba7ce8144a3f736c3b6c5243, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99999964
+      objectReference: {fileID: 0}
+    - target: {fileID: 6045564878983568213, guid: d153708eba7ce8144a3f736c3b6c5243, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6045564878983568213, guid: d153708eba7ce8144a3f736c3b6c5243, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6045564878983568213, guid: d153708eba7ce8144a3f736c3b6c5243, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.0008726948
+      objectReference: {fileID: 0}
+    - target: {fileID: 6045564878983568213, guid: d153708eba7ce8144a3f736c3b6c5243, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6045564878983568213, guid: d153708eba7ce8144a3f736c3b6c5243, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7975457889131940702, guid: d153708eba7ce8144a3f736c3b6c5243, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8774468897983900043, guid: d153708eba7ce8144a3f736c3b6c5243, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 5.5
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5109561091440082666, guid: d153708eba7ce8144a3f736c3b6c5243, type: 3}

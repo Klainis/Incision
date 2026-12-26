@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: BossData
   m_EditorClassIdentifier: 
   _mass: 100
-  _maxHealth: 300
-  _currentHealth: 300
+  _maxHealth: 2000
+  _currentHealth: 2000
   _armor: 0
-  _moveSpeed: 2
+  _moveSpeed: 1
   _accelerationRate: 10
-  _acceleration: 20
+  _acceleration: 10
   _turnSpeed: 8
   _detectionRadius: 100
-  _loseDetectionRadiusDelta: 3
-  _loseTargetRadius: 103
+  _loseDetectionRadiusDelta: 10
+  _loseTargetRadius: 110

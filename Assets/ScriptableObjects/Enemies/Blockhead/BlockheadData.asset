@@ -16,9 +16,9 @@ MonoBehaviour:
   _maxHealth: 100
   _currentHealth: 100
   _armor: 0
-  _moveSpeed: 13
+  _moveSpeed: 20
   _accelerationRate: 10
-  _acceleration: 130
+  _acceleration: 200
   _turnSpeed: 10
   _detectionRadius: 100
   _loseDetectionRadiusDelta: 3
