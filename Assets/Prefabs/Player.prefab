@@ -239,6 +239,7 @@ GameObject:
   - component: {fileID: 289127154514065990}
   - component: {fileID: 681510488576423133}
   - component: {fileID: 4565160453824033927}
+  - component: {fileID: 7483874577350414365}
   m_Layer: 0
   m_Name: MainCamera
   m_TagString: MainCamera
@@ -368,6 +369,21 @@ AudioListener:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1030261373031699272}
   m_Enabled: 1
+--- !u!114 &7483874577350414365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030261373031699272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3db7c46e758cb37498e0b477a609d143, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Incision.CameraShake
+  _duration: 0.12
+  _strength: 0.05
+  _vibrato: 15
 --- !u!1 &1215340872325644693
 GameObject:
   m_ObjectHideFlags: 0
@@ -3626,7 +3642,7 @@ MonoBehaviour:
   _arcanaSlotPrefab: {fileID: 5651320493124118827, guid: 9f962470f55dbb0438291ad0168ba683, type: 3}
   _arcanaAbilitiesRoot: {fileID: 4689946594243167352}
   _arcanaAbilityPrefab: {fileID: 3677614178521378190, guid: 41cee2ce441818b448ce35e1fc12c21f, type: 3}
-  _effector: {fileID: 3252590677362873563}
+  _playerEffector: {fileID: 3252590677362873563}
   _motor: {fileID: 5418925006972515532}
 --- !u!114 &3657837160234566478
 MonoBehaviour:
@@ -3654,6 +3670,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _speedLinesParticle: {fileID: 590525248200870222}
   _slamLinesParticle: {fileID: 5672741668036016754}
+  _slamShockwave: {fileID: 2053515960152021124, guid: 2ac01ad60cd862f4795a271218bbb6e2, type: 3}
+  _cameraShake: {fileID: 7483874577350414365}
 --- !u!114 &6368699269705435471
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3667,6 +3685,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _hand: {fileID: 2628344061339571928}
+  _effector: {fileID: 3252590677362873563}
   _mainCamera: {fileID: 289127154514065990}
   _crosshair: {fileID: 8934482276816931846}
   _weaponMuzzle: {fileID: 6856499010022338986}
