@@ -52,9 +52,9 @@ Material:
     - _4ToneStep: 0.25
     - _Dither: 0.3
     - _FlashAmount: 0
-    - _GeneralStrength: 5.6
+    - _GeneralStrength: 6
     - _GlareSize: 0.01
-    - _LightBlend: 0.5
+    - _LightBlend: 0
     - _NoiseMultiply: 0.15
     - _QueueControl: 0
     - _QueueOffset: 0

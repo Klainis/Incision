@@ -36660,15 +36660,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8335477266685251302, guid: 35669ec0c593bfa4fa1b0731656f02af, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.6401031
+      value: -35.5
       objectReference: {fileID: 0}
     - target: {fileID: 8335477266685251302, guid: 35669ec0c593bfa4fa1b0731656f02af, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.9398793
+      value: 17.8
       objectReference: {fileID: 0}
     - target: {fileID: 8335477266685251302, guid: 35669ec0c593bfa4fa1b0731656f02af, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.5337963
+      value: -36.8
       objectReference: {fileID: 0}
     - target: {fileID: 8335477266685251302, guid: 35669ec0c593bfa4fa1b0731656f02af, type: 3}
       propertyPath: m_LocalRotation.w
@@ -43368,7 +43368,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1373233930
 Transform:
   m_ObjectHideFlags: 0
@@ -55490,7 +55490,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1775294572
 MonoBehaviour:
   m_ObjectHideFlags: 0
