@@ -15,9 +15,9 @@ MonoBehaviour:
   _damage: 20
   _hitRange: 50
   _onHitRangeMultiplier: 1
-  _cooldown: 2
-  startDelay: 0.76
-  endDelay: 0.66
+  _cooldown: 0.5
+  startDelay: 0
+  endDelay: 0
   _animationTrigger: Shoot
   _id: boss_projectile
   _projectilePrefab: {fileID: 7386654290326206366, guid: 50c4c51417f3f2148a298f3639464b04, type: 3}

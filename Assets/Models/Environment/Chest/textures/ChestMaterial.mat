@@ -119,12 +119,12 @@ Material:
     - _DstBlendAlpha: 0
     - _EnvironmentReflections: 1
     - _FlashAmount: 0
-    - _GeneralStrength: 13
+    - _GeneralStrength: 3
     - _GlareSize: 0.02
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _LightBlend: 1
+    - _LightBlend: 0.5
     - _Metallic: 0
     - _NoiseMultiply: 0.5
     - _OcclusionStrength: 1

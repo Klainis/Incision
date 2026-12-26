@@ -19,4 +19,5 @@ MonoBehaviour:
   _stats: {fileID: 11400000, guid: 27d33c47c64a5c3448a9704d04eadf6c, type: 2}
   _aiProfile: {fileID: 11400000, guid: e639a1ed07e9aa14bac3fd43497e59d7, type: 2}
   _attacks:
-  - {fileID: 11400000, guid: 23ab4d2f54e9ec64eb0c671c07e95644, type: 2}
+  - {fileID: 11400000, guid: 4c6832c9484b27340a7200612dba2053, type: 2}
+  - {fileID: 11400000, guid: f25a2cb63283c0a4ea6bd3a24b04db33, type: 2}
