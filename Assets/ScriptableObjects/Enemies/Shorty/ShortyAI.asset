@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Incision.Enemies.Templates.EnemyAITemplate
   _idleTime: 2
   _patrolRadius: 5
-  _decisionInterval: 0.16
+  _decisionInterval: 0.5
   _alertTime: 0.15
   _eyeHeight: 1.55
   _coverMask:
     serializedVersion: 2
     m_Bits: 1025
-  _slotRadius: 1.65
+  _slotRadius: 3
   _repositionTime: 0.65
   _logTransitions: 0
   _spawnDuration: 0.25

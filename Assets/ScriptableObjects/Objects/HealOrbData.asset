@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: HealOrbData
   m_EditorClassIdentifier: 
   _id: heal_orb
-  _healAmount: 10
+  _healAmount: 2
   _orbAmount: 3

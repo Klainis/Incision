@@ -10,6 +10,7 @@ namespace Incision.Effects
     {
         private readonly DecalProjector _decalProjector;
         private readonly int _maxDecals;
+        private readonly float _vertOffset;
 
         private readonly IObjectResolver _resolver;
 
@@ -20,6 +21,7 @@ namespace Incision.Effects
             _decalProjector = decalTemplate.Projector;
             _maxDecals = decalTemplate.MaxDecals;
             _resolver = resolver;
+            _vertOffset = decalTemplate.VertOffset;
         }
 
         public void SpawnDecal(Vector3 position, Vector3 normal, float size)
@@ -27,9 +29,9 @@ namespace Incision.Effects
             Quaternion rotation = Quaternion.LookRotation(-normal);
             rotation *= Quaternion.AngleAxis(Random.Range(0f, 360f), Vector3.forward);
 
-            Vector3 spawnPosition = position - normal * 0.1f;
+            //Vector3 spawnPosition = position + normal * _vertOffset;
 
-            DecalProjector decal = SpawnDecalLocal(spawnPosition, rotation, size);
+            DecalProjector decal = SpawnDecalLocal(position, rotation, size);
             if (decal == null) return;
 
 
@@ -38,21 +40,21 @@ namespace Incision.Effects
 
         private DecalProjector SpawnDecalLocal(Vector3 position, Quaternion rotation, float size)
         {
-            while (_decals.Count >= _maxDecals)
-            {
-                var oldest = _decals.Dequeue();
+            DecalProjector decal = null;
 
-                if (oldest != null)
-                    return oldest;
+            while (_decals.Count >= _maxDecals && decal == null)
+                decal = _decals.Dequeue();
+
+            if (decal == null)
+            {
+                if (_decalProjector == null) return null;
+                decal = _resolver.Instantiate(_decalProjector, position, rotation);
+            }
+            else
+            {
+                decal.transform.SetPositionAndRotation(position, rotation);
             }
 
-            if (_decalProjector == null)
-            {
-                return null;
-            }
-
-            var decal = _resolver.Instantiate(_decalProjector, position, rotation);
-            
             decal.size = new Vector3(size, size, decal.size.z);
             return decal;
         }

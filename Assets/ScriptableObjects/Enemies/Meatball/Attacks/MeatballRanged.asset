@@ -20,6 +20,9 @@ MonoBehaviour:
   endDelay: 0.25
   _animationTrigger: Shoot
   _animationTimeout: 3
+  _priority: 0
+  _telegraphSound: {fileID: 0}
+  _telegraphVfx: {fileID: 0}
   _id: meatball_projectile
   _projectilePrefab: {fileID: 7386654290326206366, guid: 50c4c51417f3f2148a298f3639464b04, type: 3}
-  _projectileSpeed: 45
+  _projectileSpeed: 50

@@ -131,14 +131,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 4351783595923529144, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4351783595923529144, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
-      propertyPath: m_LightProbeUsage
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6247525476331909004, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.37
@@ -179,24 +171,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8721047608446608678, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
-      propertyPath: m_CastShadows
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8721047608446608678, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
-      propertyPath: m_LightProbeUsage
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 9194195414574127352, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 248867030}
-    - targetCorrespondingSourceObject: {fileID: 1030261373031699272, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1570879981}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
 --- !u!1 &299565 stripped
 GameObject:
@@ -1206,7 +1184,7 @@ GameObject:
   - component: {fileID: 168136112}
   - component: {fileID: 168136111}
   - component: {fileID: 168136116}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1584,7 +1562,7 @@ GameObject:
   - component: {fileID: 170799734}
   - component: {fileID: 170799733}
   - component: {fileID: 170799732}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2247,7 +2225,7 @@ GameObject:
   - component: {fileID: 238380095}
   - component: {fileID: 238380094}
   - component: {fileID: 238380099}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (25)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2711,109 +2689,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Portals:
-  - Anchor: {fileID: 0}
---- !u!1 &248867026 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9194195414574127352, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
-  m_PrefabInstance: {fileID: 299563}
-  m_PrefabAsset: {fileID: 0}
---- !u!82 &248867030
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 248867026}
-  m_Enabled: 0
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 1e21334abe966f344a7666cee79e195a, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 1
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  - Anchor: {fileID: 1729481361}
 --- !u!1001 &250385691
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3158,7 +3034,7 @@ GameObject:
   - component: {fileID: 293565240}
   - component: {fileID: 293565239}
   - component: {fileID: 293565244}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (23)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4103,7 +3979,7 @@ GameObject:
   - component: {fileID: 302273099}
   - component: {fileID: 302273098}
   - component: {fileID: 302273097}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4481,7 +4357,7 @@ GameObject:
   - component: {fileID: 310069227}
   - component: {fileID: 310069226}
   - component: {fileID: 310069231}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (22)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5409,7 +5285,7 @@ GameObject:
   - component: {fileID: 382501958}
   - component: {fileID: 382501957}
   - component: {fileID: 382501956}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (15)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5811,7 +5687,7 @@ GameObject:
   - component: {fileID: 390516664}
   - component: {fileID: 390516663}
   - component: {fileID: 390516668}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6150,7 +6026,7 @@ GameObject:
   - component: {fileID: 393949625}
   - component: {fileID: 393949624}
   - component: {fileID: 393949629}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7264,7 +7140,7 @@ GameObject:
   - component: {fileID: 463031300}
   - component: {fileID: 463031299}
   - component: {fileID: 463031304}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (14)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8057,7 +7933,7 @@ GameObject:
   - component: {fileID: 508008023}
   - component: {fileID: 508008022}
   - component: {fileID: 508008027}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (17)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8614,7 +8490,7 @@ GameObject:
   - component: {fileID: 538081315}
   - component: {fileID: 538081314}
   - component: {fileID: 538081313}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (32)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14912,7 +14788,7 @@ GameObject:
   - component: {fileID: 657495345}
   - component: {fileID: 657495344}
   - component: {fileID: 657495349}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (24)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -15862,7 +15738,7 @@ GameObject:
   - component: {fileID: 683033255}
   - component: {fileID: 683033254}
   - component: {fileID: 683033259}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (21)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -16263,7 +16139,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: allowedEnemies.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: 'allowedEnemies.Array.data[0]'
@@ -16277,13 +16153,17 @@ PrefabInstance:
       propertyPath: 'allowedEnemies.Array.data[2]'
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
+      propertyPath: 'allowedEnemies.Array.data[3]'
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.x
       value: -53.4
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -16.25
+      value: -5.8
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.z
@@ -16902,7 +16782,7 @@ GameObject:
   - component: {fileID: 721997972}
   - component: {fileID: 721997971}
   - component: {fileID: 721997970}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -18221,7 +18101,7 @@ GameObject:
   - component: {fileID: 751354436}
   - component: {fileID: 751354435}
   - component: {fileID: 751354434}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (22)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19525,7 +19405,7 @@ GameObject:
   - component: {fileID: 790538204}
   - component: {fileID: 790538203}
   - component: {fileID: 790538202}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (30)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20237,7 +20117,7 @@ GameObject:
   - component: {fileID: 839557657}
   - component: {fileID: 839557656}
   - component: {fileID: 839557661}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20818,7 +20698,7 @@ GameObject:
   - component: {fileID: 853297107}
   - component: {fileID: 853297106}
   - component: {fileID: 853297105}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (20)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21225,7 +21105,7 @@ GameObject:
   - component: {fileID: 875231120}
   - component: {fileID: 875231119}
   - component: {fileID: 875231124}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (20)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21811,7 +21691,7 @@ GameObject:
   - component: {fileID: 903525531}
   - component: {fileID: 903525530}
   - component: {fileID: 903525529}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (27)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27143,15 +27023,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -79.3
+      value: -66.3
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -16.25
+      value: -6.7
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -32.966667
+      value: -48
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalRotation.w
@@ -27385,7 +27265,7 @@ GameObject:
   - component: {fileID: 971378486}
   - component: {fileID: 971378485}
   - component: {fileID: 971378484}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (21)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -27772,11 +27652,6 @@ MonoBehaviour:
   m_SelectedFaces: 
   m_SelectedEdges: []
   m_SelectedVertices: 
---- !u!1 &981609974 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1030261373031699272, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
-  m_PrefabInstance: {fileID: 299563}
-  m_PrefabAsset: {fileID: 0}
 --- !u!43 &990731160
 Mesh:
   m_ObjectHideFlags: 0
@@ -29343,7 +29218,7 @@ GameObject:
   - component: {fileID: 1020563232}
   - component: {fileID: 1020563231}
   - component: {fileID: 1020563230}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (31)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29721,7 +29596,7 @@ GameObject:
   - component: {fileID: 1027939841}
   - component: {fileID: 1027939840}
   - component: {fileID: 1027939839}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (14)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30278,7 +30153,7 @@ GameObject:
   - component: {fileID: 1036477455}
   - component: {fileID: 1036477454}
   - component: {fileID: 1036477453}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (28)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30656,7 +30531,7 @@ GameObject:
   - component: {fileID: 1068945606}
   - component: {fileID: 1068945605}
   - component: {fileID: 1068945610}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -37485,15 +37360,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -28.33
+      value: -31.11
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -16.25
+      value: 3.16
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -19.75
+      value: -48.28
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalRotation.w
@@ -37614,7 +37489,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -16.25
+      value: -6.7
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.z
@@ -38135,7 +38010,7 @@ GameObject:
   - component: {fileID: 1237011382}
   - component: {fileID: 1237011381}
   - component: {fileID: 1237011386}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (19)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39371,7 +39246,7 @@ GameObject:
   - component: {fileID: 1261370795}
   - component: {fileID: 1261370794}
   - component: {fileID: 1261370799}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41241,7 +41116,7 @@ GameObject:
   - component: {fileID: 1302658079}
   - component: {fileID: 1302658078}
   - component: {fileID: 1302658077}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (24)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -42370,15 +42245,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -30.85
+      value: -28.5
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.7
+      value: 10.7
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -47.1
+      value: -18.2
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalRotation.w
@@ -42990,7 +42865,7 @@ GameObject:
   - component: {fileID: 1370622513}
   - component: {fileID: 1370622512}
   - component: {fileID: 1370622511}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (33)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43393,7 +43268,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1373233930
 Transform:
   m_ObjectHideFlags: 0
@@ -43464,7 +43339,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: 6fc1e869147ba30488d9d781a1eac39c, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: cf87e99c266d2ca4e9b15bcea99e82d5, type: 2}
   m_BuildHeightMesh: 1
 --- !u!1 &1382965526
 GameObject:
@@ -43574,7 +43449,7 @@ GameObject:
   - component: {fileID: 1403256897}
   - component: {fileID: 1403256896}
   - component: {fileID: 1403256895}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (34)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46316,7 +46191,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -61
+      value: -61.8
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.y
@@ -46324,7 +46199,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -28.2
+      value: -31.8
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalRotation.w
@@ -46437,15 +46312,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -49.04
+      value: -59.3
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -16.25
+      value: -6.4
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -64.78001
+      value: -45.7
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalRotation.w
@@ -47622,7 +47497,7 @@ GameObject:
   - component: {fileID: 1497772225}
   - component: {fileID: 1497772224}
   - component: {fileID: 1497772223}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (23)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48179,7 +48054,7 @@ GameObject:
   - component: {fileID: 1515506036}
   - component: {fileID: 1515506035}
   - component: {fileID: 1515506034}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -48759,7 +48634,7 @@ GameObject:
   - component: {fileID: 1560252869}
   - component: {fileID: 1560252868}
   - component: {fileID: 1560252873}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49176,15 +49051,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -75.8
+      value: -77.6
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -16.25
+      value: -13.6
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -64.9
+      value: -61.8
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalRotation.w
@@ -49240,14 +49115,6 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 289127154514065990, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
   m_PrefabInstance: {fileID: 299563}
   m_PrefabAsset: {fileID: 0}
---- !u!81 &1570879981
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 981609974}
-  m_Enabled: 1
 --- !u!1 &1571278428
 GameObject:
   m_ObjectHideFlags: 0
@@ -49263,7 +49130,7 @@ GameObject:
   - component: {fileID: 1571278432}
   - component: {fileID: 1571278431}
   - component: {fileID: 1571278436}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (26)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50386,7 +50253,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: allowedEnemies.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: 'allowedEnemies.Array.data[0]'
@@ -50400,13 +50267,17 @@ PrefabInstance:
       propertyPath: 'allowedEnemies.Array.data[2]'
       value: 4
       objectReference: {fileID: 0}
+    - target: {fileID: 5077782373600588964, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
+      propertyPath: 'allowedEnemies.Array.data[3]'
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.x
       value: -38.4
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -16.25
+      value: -7.4
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.z
@@ -50537,7 +50408,7 @@ GameObject:
   - component: {fileID: 1608628489}
   - component: {fileID: 1608628488}
   - component: {fileID: 1608628487}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (35)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -50934,7 +50805,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -16.25
+      value: -6.6
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.z
@@ -51004,7 +50875,7 @@ GameObject:
   - component: {fileID: 1628001995}
   - component: {fileID: 1628001994}
   - component: {fileID: 1628001999}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (16)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -51572,7 +51443,7 @@ GameObject:
   - component: {fileID: 1648402312}
   - component: {fileID: 1648402311}
   - component: {fileID: 1648402310}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -53066,7 +52937,7 @@ GameObject:
   - component: {fileID: 1699300869}
   - component: {fileID: 1699300868}
   - component: {fileID: 1699300867}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54291,15 +54162,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -40
+      value: -47.9
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.25
+      value: -6.2
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -23.3
+      value: -32.8
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalRotation.w
@@ -54407,6 +54278,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3a05e8573ea40064a8cc6feeb3fbf8d2, type: 3}
+--- !u!114 &1729481361 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1051408924191220547, guid: 3a05e8573ea40064a8cc6feeb3fbf8d2, type: 3}
+  m_PrefabInstance: {fileID: 1729481360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3674e4744e65aca419c01752986781c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1741994648 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2628344061339571928, guid: 2b5bdfe608002954e8d5bd48c7c03bd0, type: 3}
@@ -54444,7 +54326,7 @@ GameObject:
   - component: {fileID: 1748206648}
   - component: {fileID: 1748206647}
   - component: {fileID: 1748206652}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (18)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -55559,7 +55441,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1775294572
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55649,7 +55531,7 @@ GameObject:
   - component: {fileID: 1781276313}
   - component: {fileID: 1781276312}
   - component: {fileID: 1781276317}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56056,7 +55938,7 @@ GameObject:
   - component: {fileID: 1817932323}
   - component: {fileID: 1817932322}
   - component: {fileID: 1817932321}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57087,7 +56969,7 @@ GameObject:
   - component: {fileID: 1823677589}
   - component: {fileID: 1823677588}
   - component: {fileID: 1823677593}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (15)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -57620,7 +57502,7 @@ GameObject:
   - component: {fileID: 1848586262}
   - component: {fileID: 1848586261}
   - component: {fileID: 1848586260}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (29)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58555,7 +58437,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.75
+      value: -0.2
       objectReference: {fileID: 0}
     - target: {fileID: 8144062581719185254, guid: 8e27bf49308b5494b834d3fc05563e68, type: 3}
       propertyPath: m_LocalPosition.z
@@ -58625,7 +58507,7 @@ GameObject:
   - component: {fileID: 1891335071}
   - component: {fileID: 1891335070}
   - component: {fileID: 1891335075}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -59361,7 +59243,7 @@ GameObject:
   - component: {fileID: 1913111154}
   - component: {fileID: 1913111153}
   - component: {fileID: 1913111158}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (27)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -60306,7 +60188,7 @@ GameObject:
   - component: {fileID: 1931005075}
   - component: {fileID: 1931005074}
   - component: {fileID: 1931005073}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (26)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -61328,7 +61210,7 @@ GameObject:
   - component: {fileID: 1956737284}
   - component: {fileID: 1956737283}
   - component: {fileID: 1956737288}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -62687,7 +62569,7 @@ GameObject:
   - component: {fileID: 2053395969}
   - component: {fileID: 2053395968}
   - component: {fileID: 2053395967}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (36)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -67819,7 +67701,7 @@ GameObject:
   - component: {fileID: 2110692027}
   - component: {fileID: 2110692026}
   - component: {fileID: 2110692025}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

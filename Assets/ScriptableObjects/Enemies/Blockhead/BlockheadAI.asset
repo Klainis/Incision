@@ -14,3 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _idleTime: 0.5
   _patrolRadius: 2
+  _decisionInterval: 0.12
+  _alertTime: 0.15
+  _eyeHeight: 1.4
+  _coverMask:
+    serializedVersion: 2
+    m_Bits: 1025
+  _slotRadius: 0.5
+  _repositionTime: 0.65
+  _logTransitions: 0
+  _spawnDuration: 1
+  _deathDuration: 0.35
+  _staggerThreshold: 25
+  _staggerDuration: 0.3
+  _knockbackDistance: 3
+  _impactResistance: 0

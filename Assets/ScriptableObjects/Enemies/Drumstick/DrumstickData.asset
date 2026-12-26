@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: DrumstickData
   m_EditorClassIdentifier: Assembly-CSharp::Incision.Templates.StatsTemplate
   _mass: 70
-  _maxHealth: 85
-  _currentHealth: 85
+  _maxHealth: 120
+  _currentHealth: 120
   _armor: 0
-  _moveSpeed: 9
+  _moveSpeed: 22
   _accelerationRate: 10
-  _acceleration: 90
+  _acceleration: 220
   _turnSpeed: 15
   _detectionRadius: 100
   _loseDetectionRadiusDelta: 3

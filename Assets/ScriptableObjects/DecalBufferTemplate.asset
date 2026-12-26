@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: DecalBufferTemplate
   m_EditorClassIdentifier: 
   projector: {fileID: 756927296452940245, guid: f3366fc71dbaa3d4182470ee4ac5abec, type: 3}
-  maxDecals: 20
+  maxDecals: 120
+  vertOffset: 0.3

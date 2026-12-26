@@ -56,9 +56,9 @@ MonoBehaviour:
     serializedVersion: 0
     m_Bits: 4294967295
   m_ScaleMode: 0
-  m_Offset: {x: 0, y: 0, z: 0.4}
+  m_Offset: {x: 0, y: 0, z: 0.5}
   m_Size: {x: 8, y: 8, z: 0.1}
-  m_FadeFactor: 0.7
+  m_FadeFactor: 0.8
   m_VisibleInScene: 1
   version: 1
   m_DecalLayerMask: 4294967295
@@ -74,5 +74,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dcabe56ae2822fb419a5f0843d11fe1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _destroyTime: 10
+  _destroyTime: 15
   _trailRenderer: {fileID: 0}

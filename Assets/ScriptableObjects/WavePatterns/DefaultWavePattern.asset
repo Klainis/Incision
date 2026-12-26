@@ -16,7 +16,7 @@ MonoBehaviour:
   - StartDelay: 150
     Entries:
     - Enemy: {fileID: 11400000, guid: de688baca3b076445b1bc4031bb4b62b, type: 2}
-      Count: 12
+      Count: 15
       Interval: 500
     - Enemy: {fileID: 11400000, guid: baa465ac78f61f7499fd368ce4649eb4, type: 2}
       Count: 1

@@ -61,6 +61,7 @@ namespace Incision
         public PlayerStats Stats => _playerStatsData;
 
         public PlayerCharacter PlayerCharacter => _character;
+        public KinematicCharacterMotor Motor => _motor;
         public PlayerCamera PlayerCamera => _playerCamera;
         public PlayerAnimation Animation => _animation;
         public PlayerHealth PlayerHealth => _playerHealth;
